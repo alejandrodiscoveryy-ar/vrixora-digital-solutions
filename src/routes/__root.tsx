@@ -126,7 +126,10 @@ function Nav() {
     <header className="sticky top-0 z-50 glass">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link to="/" aria-label="VRIXORA Solutions — Inicio">
-          <img src="/vrixora-logo.png" alt="VRIXORA Solutions" className="h-8 w-auto max-w-[180px] object-contain" />
+          <span className="inline-flex items-center gap-2">
+            <img src="/vrixora-symbol.png" alt="" width={231} height={184} className="h-8 w-auto shrink-0 object-contain" />
+            <span className="text-sm font-semibold tracking-wide">VRIXORA Solutions</span>
+          </span>
         </Link>
         <nav className="hidden gap-8 md:flex">
           {links.map((l) => (
@@ -182,7 +185,10 @@ function Footer() {
     <footer className="mt-24 border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-center">
         <div>
-          <img src="/vrixora-logo.png" alt="VRIXORA Solutions" className="h-8 w-auto max-w-[200px] object-contain" />
+          <span className="inline-flex items-center gap-2">
+            <img src="/vrixora-symbol.png" alt="" width={231} height={184} className="h-8 w-auto shrink-0 object-contain" />
+            <span className="text-sm font-semibold tracking-wide">VRIXORA Solutions</span>
+          </span>
           <p className="mt-2 text-xs text-muted-foreground">
             © {new Date().getFullYear()} Vrixora. Soluciones digitales para negocios.
           </p>
