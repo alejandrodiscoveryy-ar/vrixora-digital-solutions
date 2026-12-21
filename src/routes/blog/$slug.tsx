@@ -8,10 +8,10 @@ export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
     const post = getBlogPostBySlug(params.slug);
     if (!post) throw notFound();
-    return { post };
+    return { slug: post.slug };
   },
   head: ({ loaderData }) => {
-    const post = loaderData?.post;
+    const post = loaderData && getBlogPostBySlug(loaderData.slug);
 
     if (!post) {
       return {
@@ -63,7 +63,9 @@ function BlogArticleNotFound() {
 }
 
 function BlogArticlePage() {
-  const { post } = Route.useLoaderData();
+  const { slug } = Route.useLoaderData();
+  const post = getBlogPostBySlug(slug);
+  if (!post) throw notFound();
 
   const canonicalUrl = `https://www.vrixora.com${post.canonicalPath}`;
   const encodedUrl = encodeURIComponent(canonicalUrl);
