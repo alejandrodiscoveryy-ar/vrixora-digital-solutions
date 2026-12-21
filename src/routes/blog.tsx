@@ -22,7 +22,6 @@ export const Route = createFileRoute("/blog")({
         content: "https://www.vrixora.com/vrixora-logo.png",
       },
     ],
-    links: [{ rel: "canonical", href: "https://www.vrixora.com/blog" }],
   }),
   component: BlogLayout,
 });

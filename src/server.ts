@@ -60,7 +60,12 @@ export default {
         return impulsa;
       }
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const url = new URL(request.url);
+      // Avoid the router's encoding redirect for the literal placeholder:
+      // serve the same genuine 404 as the percent-encoded URL.
+      const isBlogPlaceholder = url.pathname === "/blog/$slug";
+      if (isBlogPlaceholder) url.pathname = "/blog/%24slug";
+      const response = await handler.fetch(isBlogPlaceholder ? new Request(url, request) : request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);

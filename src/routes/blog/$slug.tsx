@@ -1,12 +1,17 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import {
   formatBlogDate,
   getBlogPostBySlug,
 } from "../../data/blog-posts";
 
 export const Route = createFileRoute("/blog/$slug")({
-  head: ({ params }) => {
+  loader: ({ params }) => {
     const post = getBlogPostBySlug(params.slug);
+    if (!post) throw notFound();
+    return { slug: post.slug };
+  },
+  head: ({ loaderData }) => {
+    const post = loaderData && getBlogPostBySlug(loaderData.slug);
 
     if (!post) {
       return {
@@ -17,7 +22,6 @@ export const Route = createFileRoute("/blog/$slug")({
             content: "El articulo solicitado no existe o fue movido.",
           },
         ],
-        links: [{ rel: "canonical", href: "https://www.vrixora.com/blog" }],
       };
     }
 
@@ -38,28 +42,30 @@ export const Route = createFileRoute("/blog/$slug")({
     };
   },
   component: BlogArticlePage,
+  notFoundComponent: BlogArticleNotFound,
 });
 
-function BlogArticlePage() {
-  const { slug } = Route.useParams();
-  const post = getBlogPostBySlug(slug);
+function BlogArticleNotFound() {
+  return (
+    <div className="mx-auto max-w-3xl px-6 pt-20 pb-24 md:pt-28">
+      <h1 className="text-3xl font-bold">Artículo no encontrado</h1>
+      <p className="mt-4 text-muted-foreground">
+        El contenido que buscas no está disponible.
+      </p>
+      <Link
+        to="/blog"
+        className="mt-6 inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
+      >
+        Volver al blog
+      </Link>
+    </div>
+  );
+}
 
-  if (!post) {
-    return (
-      <div className="mx-auto max-w-3xl px-6 pt-20 pb-24 md:pt-28">
-        <h1 className="text-3xl font-bold">Articulo no encontrado</h1>
-        <p className="mt-4 text-muted-foreground">
-          El contenido que buscas no esta disponible.
-        </p>
-        <Link
-          to="/blog"
-          className="mt-6 inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-        >
-          Volver al blog
-        </Link>
-      </div>
-    );
-  }
+function BlogArticlePage() {
+  const { slug } = Route.useLoaderData();
+  const post = getBlogPostBySlug(slug);
+  if (!post) throw notFound();
 
   const canonicalUrl = `https://www.vrixora.com${post.canonicalPath}`;
   const encodedUrl = encodeURIComponent(canonicalUrl);
