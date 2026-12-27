@@ -23,7 +23,7 @@ export type BlogPost = {
   readingMinutes: number;
   audience?: "cliente" | "conductor" | "vrixora";
   coverCaption?: string;
-  supportingImage?: { src: string; alt: string };
+  supportingImages?: { src: string; alt: string; caption?: string }[];
   author: "Vrixora Solutions";
   coverImage: string;
   coverAlt: string;
@@ -45,18 +45,24 @@ export const blogPosts: BlogPost[] = [
     readingMinutes: 3,
     audience: "cliente",
     author: "Vrixora Solutions",
-    coverImage: "/blog/tuktuk-cliente-oficial.jpg",
-    coverAlt:
-      "Pieza oficial de TukTuk Cliente sobre el Malecón de La Habana con el mensaje Solicita tu viaje",
-    supportingImage: {
-      src: "/blog/tuktuk-cliente-contacto.jpg",
-      alt: "Tarjeta oficial de atención al cliente de TukTuk para solicitar viajes o mensajería",
-    },
+    coverImage: "/blog/cliente-viaje-habana-editorial.jpg",
+    coverAlt: "Pasajera con celular junto a un taxi en el Malecón habanero",
+    coverCaption: "Imagen editorial ilustrativa.",
+    supportingImages: [
+      {
+        src: "/blog/tuktuk-cliente-oficial.jpg",
+        alt: "Pieza oficial de TukTuk Cliente sobre el Malecón de La Habana con el mensaje Solicita tu viaje",
+      },
+      {
+        src: "/blog/tuktuk-cliente-contacto.jpg",
+        alt: "Tarjeta oficial de atención al cliente de TukTuk para solicitar viajes o mensajería",
+      },
+    ],
     seoTitle: "TukTuk Cliente: solicita tu viaje en La Habana | Vrixora",
     seoDescription:
       "Solicita viajes y mensajería en La Habana con TukTuk Cliente. Conoce los pasos, modalidades y el canal de atención.",
     canonicalPath: `/blog/${TUKTUK_CLIENT_BLOG_SLUG}`,
-    ogImage: "https://www.vrixora.com/blog/tuktuk-cliente-oficial.jpg",
+    ogImage: "https://www.vrixora.com/blog/cliente-viaje-habana-editorial.jpg",
     sections: [
       {
         title: "Una forma directa de solicitar un traslado",
@@ -96,15 +102,22 @@ export const blogPosts: BlogPost[] = [
     readingMinutes: 3,
     audience: "conductor",
     author: "Vrixora Solutions",
-    coverImage: "/blog/tuktuk-conductor-oficial.jpg",
-    coverAlt: "Arte oficial de TukTuk Conductor para triciclos con el crédito inicial de 500 CUP",
-    coverCaption:
-      "Imagen promocional. Los importes ilustran la interfaz; no representan una garantía de ingresos.",
+    coverImage: "/blog/conductor-vehiculo-propio-editorial.jpg",
+    coverAlt: "Conductor junto a su triciclo en una calle habanera",
+    coverCaption: "Imagen editorial ilustrativa.",
+    supportingImages: [
+      {
+        src: "/blog/tuktuk-conductor-oficial.jpg",
+        alt: "Arte oficial de TukTuk Conductor para triciclos con el crédito inicial de 500 CUP",
+        caption:
+          "Imagen promocional. Los importes ilustran la interfaz; no representan una garantía de ingresos.",
+      },
+    ],
     seoTitle: "TukTuk Conductor: trabaja con tu propio vehículo | Vrixora",
     seoDescription:
       "Regístrate en TukTuk Conductor, completa tu perfil y recibe solicitudes según la ubicación y modalidad de tu vehículo.",
     canonicalPath: `/blog/${TUKTUK_CONDUCTOR_BLOG_SLUG}`,
-    ogImage: "https://www.vrixora.com/blog/tuktuk-conductor-oficial.jpg",
+    ogImage: "https://www.vrixora.com/blog/conductor-vehiculo-propio-editorial.jpg",
     sections: [
       {
         title: "Tu vehículo, tus decisiones",
@@ -142,13 +155,15 @@ export const blogPosts: BlogPost[] = [
     readingMinutes: 4,
     audience: "vrixora",
     author: "Vrixora Solutions",
-    coverImage: "/vrixora-social-card-v3.jpg",
-    coverAlt: "Vrixora Solutions: Aplicaciones inteligentes para negocios inteligentes",
+    coverImage: "/blog/agentes-ia-pymes-editorial.jpg",
+    coverAlt:
+      "Equipo de una pequeña empresa trabajando con herramientas digitales y automatización",
+    coverCaption: "Imagen editorial ilustrativa.",
     seoTitle: "Agentes de inteligencia artificial para pymes y mipymes | Vrixora",
     seoDescription:
       "Conoce los módulos de automatización y gestión de Vrixora Solutions para pymes y mipymes. Solicita un diagnóstico sin compromiso.",
     canonicalPath: "/blog/agentes-inteligencia-artificial-gestion-pymes-mipymes",
-    ogImage: "https://www.vrixora.com/vrixora-social-card-v3.jpg",
+    ogImage: "https://www.vrixora.com/blog/agentes-ia-pymes-editorial.jpg",
     sections: [
       {
         title: "Aplicaciones inteligentes para negocios inteligentes",
@@ -191,13 +206,15 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-07-30",
     readingMinutes: 7,
     author: "Vrixora Solutions",
-    coverImage: "/blog/negocio-generando-ganancias.jpg",
-    coverAlt: "Análisis de rentabilidad en un negocio de transporte",
+    coverImage: "/blog/negocio-rentabilidad-editorial.jpg",
+    coverAlt:
+      "Propietaria de un pequeño negocio revisando su contabilidad y calculando la rentabilidad",
+    coverCaption: "Imagen editorial ilustrativa.",
     seoTitle: "Cómo saber si tu negocio genera ganancias | Blog Vrixora",
     seoDescription:
       "Guía clara para calcular utilidad real, punto de equilibrio y flujo de caja para saber si tu negocio gana dinero de verdad.",
     canonicalPath: "/blog/como-saber-si-tu-negocio-genera-ganancias",
-    ogImage: "https://www.vrixora.com/blog/negocio-generando-ganancias.jpg",
+    ogImage: "https://www.vrixora.com/blog/negocio-rentabilidad-editorial.jpg",
     sections: [
       {
         title: "Empieza por separar ingresos, costos y gastos",
@@ -269,13 +286,14 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-07-24",
     readingMinutes: 6,
     author: "Vrixora Solutions",
-    coverImage: "/blog/ventajas-digitalizar-vehiculo-electrico.jpg",
-    coverAlt: "Gestión digital de vehículo eléctrico con panel de indicadores",
+    coverImage: "/blog/vehiculo-electrico-gestion-editorial.jpg",
+    coverAlt: "Conductor de triciclo eléctrico revisando datos junto al punto de carga",
+    coverCaption: "Imagen editorial ilustrativa.",
     seoTitle: "Ventajas de digitalizar la gestión de un vehículo eléctrico | Vrixora",
     seoDescription:
       "Beneficios concretos de registrar ingresos, gastos, kilometraje y mantenimiento en una app para operar con más control.",
     canonicalPath: "/blog/ventajas-de-digitalizar-la-gestion-de-un-vehiculo-electrico",
-    ogImage: "https://www.vrixora.com/blog/ventajas-digitalizar-vehiculo-electrico.jpg",
+    ogImage: "https://www.vrixora.com/blog/vehiculo-electrico-gestion-editorial.jpg",
     sections: [
       {
         title: "Dejar el papel reduce errores desde el primer día",
@@ -338,13 +356,14 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-07-18",
     readingMinutes: 8,
     author: "Vrixora Solutions",
-    coverImage: "/blog/control-ingresos-gastos-transporte.jpg",
-    coverAlt: "Registro diario de ingresos y gastos en negocio de transporte",
+    coverImage: "/blog/transporte-finanzas-editorial.jpg",
+    coverAlt: "Operador de transporte revisando recibos e ingresos y gastos diarios",
+    coverCaption: "Imagen editorial ilustrativa.",
     seoTitle: "Control de ingresos y gastos para transporte | Blog Vrixora",
     seoDescription:
       "Guía paso a paso para organizar finanzas de un negocio de transporte y tomar mejores decisiones con información diaria.",
     canonicalPath: "/blog/como-controlar-ingresos-y-gastos-en-transporte",
-    ogImage: "https://www.vrixora.com/blog/control-ingresos-gastos-transporte.jpg",
+    ogImage: "https://www.vrixora.com/blog/transporte-finanzas-editorial.jpg",
     sections: [
       {
         title: "Define un método único de registro diario",

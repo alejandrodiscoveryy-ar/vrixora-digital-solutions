@@ -123,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "stylesheet",
-        href: `${appCss}${appCss.includes("?") ? "&" : "?"}v=20261227-hero-spacing`,
+        href: `${appCss}${appCss.includes("?") ? "&" : "?"}v=20261227-blog-horizontal`,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
