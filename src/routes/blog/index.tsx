@@ -38,18 +38,15 @@ function BlogIndexPage() {
   const hasMore = visible < posts.length;
 
   return (
-    <div className="vx-blog-index mx-auto max-w-6xl px-6 pt-10 pb-16 md:pt-14">
+    <div className="vx-blog-index mx-auto max-w-6xl px-6 pt-4 pb-16 md:pt-7">
       <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-3 py-1 text-xs text-muted-foreground">
-          Noticias y recursos
-        </span>
-        <h1 className="mt-6 text-4xl font-bold md:text-5xl">Blog de Vrixora Solutions</h1>
-        <p className="mt-5 text-lg text-muted-foreground">
+        <h1 className="text-4xl font-bold md:text-5xl">Blog</h1>
+        <p className="mt-2 text-base text-muted-foreground md:text-lg">
           TukTuk Cliente, TukTuk Conductor y Vrixora: novedades, servicios y guías prácticas.
         </p>
       </div>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visiblePosts.map((post) => (
           <article
             key={post.slug}
