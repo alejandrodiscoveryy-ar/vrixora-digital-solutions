@@ -1,9 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import {
-  formatBlogDate,
-  getSortedBlogPosts,
-} from "../../data/blog-posts";
+import { formatBlogDate, getSortedBlogPosts } from "../../data/blog-posts";
 
 const INITIAL_VISIBLE = 6;
 const VISIBLE_STEP = 6;
@@ -15,13 +12,12 @@ export const Route = createFileRoute("/blog/")({
       {
         name: "description",
         content:
-          "Guias practicas para controlar gastos, mejorar rentabilidad y digitalizar operaciones con enfoque de negocio.",
+          "Guías prácticas para controlar gastos, mejorar la rentabilidad y digitalizar operaciones.",
       },
       { property: "og:title", content: "Blog de Vrixora Solutions" },
       {
         property: "og:description",
-        content:
-          "Lee articulos practicos de Vrixora para tomar mejores decisiones en tu operacion diaria.",
+        content: "Artículos prácticos de Vrixora sobre gestión de negocios.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.vrixora.com/blog" },
@@ -45,15 +41,11 @@ function BlogIndexPage() {
     <div className="mx-auto max-w-6xl px-6 pt-20 pb-24 md:pt-28">
       <div className="max-w-3xl">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-3 py-1 text-xs text-muted-foreground">
-          Recursos de crecimiento
+          Recursos para negocios
         </span>
-        <h1 className="mt-6 text-4xl font-bold md:text-5xl">
-          Blog de Vrixora Solutions
-        </h1>
+        <h1 className="mt-6 text-4xl font-bold md:text-5xl">Blog de Vrixora Solutions</h1>
         <p className="mt-5 text-lg text-muted-foreground">
-          Compartimos guias accionables para mejorar control financiero,
-          productividad y toma de decisiones en negocios que quieren crecer con
-          datos claros.
+          Compartimos guías prácticas sobre control financiero, productividad y gestión de negocios.
         </p>
       </div>
 
@@ -83,7 +75,7 @@ function BlogIndexPage() {
                 params={{ slug: post.slug }}
                 className="mt-4 inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
               >
-                Leer articulo →
+                Leer artículo →
               </Link>
             </div>
           </article>
@@ -97,7 +89,7 @@ function BlogIndexPage() {
             onClick={() => setVisible((current) => current + VISIBLE_STEP)}
             className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
           >
-            Ver mas
+            Ver más
           </button>
         </div>
       )}

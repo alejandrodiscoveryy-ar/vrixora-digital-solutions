@@ -39,39 +39,38 @@ const steps = [
   {
     title: "Diagnóstico",
     detail:
-      "Nos reunimos contigo, en persona o por llamada. Entendemos cómo trabajas, qué necesitas, qué te quita tiempo, dónde se pierde dinero y hasta dónde podemos llegar.",
+      "Nos reunimos contigo en persona o por llamada para conocer cómo funciona tu negocio, qué tareas te ocupan más tiempo y qué procesos podemos mejorar.",
   },
   {
-    title: "Paquete a medida",
-    detail:
-      "Propuesta por módulos, pensada para tu negocio, no una plantilla igual para todos. Contrata solo lo que necesitas.",
+    title: "Propuesta a medida",
+    detail: "Definimos los módulos y el alcance del servicio según las necesidades de tu negocio.",
   },
   {
     title: "Prueba supervisada",
     detail:
-      "Dejamos la solución funcionando en prueba. La revisamos contigo, ajustamos lo necesario y comprobamos que responda como tu negocio necesita.",
+      "Probamos la solución contigo y ajustamos su funcionamiento antes de ponerla en marcha.",
   },
   {
     title: "Gestión y soporte mensual",
-    detail: "Nos quedamos gestionando y dando soporte mes a mes.",
+    detail: "Gestionamos los agentes y ofrecemos soporte mensual para mantenerlos operativos.",
   },
 ];
 const questions = [
   {
     q: "¿Necesito saber de tecnología?",
-    a: "No. Si sabes explicar cómo funciona tu negocio, nosotros nos encargamos de la parte técnica.",
+    a: "No necesitas conocimientos técnicos. Nos encargamos de la implementación y la gestión.",
   },
   {
     q: "¿Tengo que cambiar las herramientas que ya uso?",
-    a: "No necesariamente. Trabajamos con los servicios que ya usas o que tu negocio necesita, según lo que acordemos en el diagnóstico.",
+    a: "No necesariamente. Evaluamos qué herramientas podemos integrar y si necesitas alguna adicional.",
   },
   {
-    q: "¿Puedo comenzar con una sola cosa?",
-    a: "Sí. Empieza por el módulo que más necesitas y añade otros solo si te conviene.",
+    q: "¿Puedo contratar un solo módulo?",
+    a: "Sí. Puedes contratar un módulo y ampliar el servicio cuando lo necesites.",
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "Depende del alcance y las necesidades de tu negocio. La propuesta se conversa y se cotiza después del diagnóstico.",
+    a: "El precio depende de los módulos y del alcance. Te presentamos la cotización después del diagnóstico.",
   },
 ];
 
@@ -84,12 +83,12 @@ function Index() {
             <span className="vx-dot" /> Implementación · Gestión · Inteligencia artificial
           </span>
           <h1 id="hero-title">
-            Tu negocio, atendido y ordenado <em>sin que tengas que estar en todo.</em>
+            Agentes de inteligencia artificial <em>para la gestión de tu negocio</em>
           </h1>
           <p className="vx-hero-description">
             Vrixora implementa y gestiona agentes que atienden clientes, dan seguimiento a las
-            ventas, ordenan la operación y entregan reportes claros. Tú decides; el trabajo
-            repetitivo deja de depender de ti.
+            ventas, organizan la operación y generan reportes. Tú decides, el trabajo repetitivo
+            deja de depender de ti.
           </p>
           <div className="vx-hero-actions">
             <div className="vx-hero-primary">
@@ -166,7 +165,7 @@ function Index() {
               </small>
             </div>
             {[
-              { cls: "a", Label: "Atención", Icon: Headphones },
+              { cls: "a", Label: "Atención al cliente", Icon: Headphones },
               { cls: "b", Label: "Ventas", Icon: MessagesSquare },
               { cls: "c", Label: "Reportes", Icon: BarChart3 },
               { cls: "d", Label: "Operación", Icon: PackageCheck },
@@ -188,21 +187,20 @@ function Index() {
           <div>
             <span className="vx-eyebrow">Qué hacemos</span>
             <h2>
-              Tu tiempo, <em>mejor invertido.</em>
+              Tu tiempo <em>mejor invertido</em>
             </h2>
           </div>
           <div>
             <p className="vx-lead">
-              No entregamos un programa suelto. Nos sentamos contigo, entendemos tu negocio y
-              dejamos funcionando una ayuda permanente sobre los servicios que ya usas o necesitas.
+              Conocemos cómo funciona tu negocio e integramos agentes con las herramientas que ya
+              utilizas o con las que necesites incorporar.
             </p>
             <p>
-              Responder lo mismo, dar seguimiento a las ventas, cuadrar caja, reponer productos o
-              preparar contenido. Nos encargamos del trabajo repetitivo para que puedas concentrarte
-              en tu negocio.
+              Nuestros agentes responden consultas frecuentes, dan seguimiento a las ventas, ayudan
+              a cuadrar la caja, supervisan el inventario y preparan contenido.
             </p>
             <p className="vx-inline-check">
-              <Check size={18} /> No necesitas ser una persona tecnológica.
+              <Check size={18} /> No necesitas conocimientos técnicos.
             </p>
           </div>
         </div>
@@ -212,10 +210,10 @@ function Index() {
           <div>
             <span className="vx-eyebrow">Servicios por módulos</span>
             <h2>
-              Elige solo los módulos <em>que necesitas.</em>
+              Elige los módulos <em>que necesitas</em>
             </h2>
           </div>
-          <p>Empezamos por lo que más duele y crecemos solo si conviene.</p>
+          <p>Puedes contratar uno o varios módulos según tus prioridades.</p>
         </div>
         <ModuleGrid />
       </section>
@@ -225,10 +223,10 @@ function Index() {
             <div>
               <span className="vx-eyebrow">Cómo trabajamos</span>
               <h2>
-                De la conversación <em>a la práctica.</em>
+                Diagnóstico, implementación <em>y gestión</em>
               </h2>
             </div>
-            <p>Cuatro pasos, una solución que responde a tu negocio.</p>
+            <p>El servicio incluye cuatro etapas.</p>
           </div>
           <ol className="vx-steps">
             {steps.map((s, i) => (
@@ -244,7 +242,7 @@ function Index() {
               <Check size={20} />
             </span>
             <div>
-              <strong>Lo básico avanza solo. Lo delicado se consulta.</strong>
+              <strong>Lo básico avanza solo, lo delicado se consulta.</strong>
               <p>Tú mantienes el control de las decisiones importantes.</p>
             </div>
           </div>
@@ -255,10 +253,10 @@ function Index() {
           <div>
             <span className="vx-eyebrow">Casos que ya funcionan</span>
             <h2>
-              Probado en <em>la operación real.</em>
+              Soluciones <em>en funcionamiento</em>
             </h2>
           </div>
-          <p>Aplicamos el mismo enfoque tanto a nuestro propio producto como a otros negocios.</p>
+          <p>Implementamos agentes en nuestro propio proyecto y en otros negocios.</p>
         </div>
         <CasesGrid />
       </section>
@@ -267,15 +265,17 @@ function Index() {
           <div>
             <span className="vx-eyebrow">Propuesta a medida</span>
             <h2>
-              Lo que tu negocio necesita. <em>Nada más.</em>
+              Diseñamos una propuesta <em>a la medida de tu negocio</em>
             </h2>
           </div>
           <div>
             <p className="vx-lead">
-              El alcance se ajusta a cada cliente. Conversamos y cotizamos una propuesta después del
-              diagnóstico.
+              Definimos los servicios según las necesidades y prioridades de tu negocio, con una
+              cotización después del diagnóstico.
             </p>
-            <p>Sin paquetes cerrados. Sin compromiso en el primer contacto.</p>
+            <p>
+              Conversemos sin compromiso y encontremos la solución que mejor se adapte a tu negocio.
+            </p>
           </div>
         </div>
       </section>
@@ -284,7 +284,7 @@ function Index() {
           <div>
             <span className="vx-eyebrow">Contacto</span>
             <h2>
-              Hablemos de <em>tu negocio.</em>
+              Hablemos de <em>tu negocio</em>
             </h2>
             <p>{NO_COMMITMENT}</p>
             <ContactButton>Habla con Vrixora</ContactButton>
@@ -294,16 +294,16 @@ function Index() {
             </a>
           </div>
           <div className="vx-contact-notes">
-            <h3>Cuéntanos con tus palabras</h3>
+            <h3>Para comenzar</h3>
             <ul>
               <li>
-                <Check size={17} /> Qué tipo de negocio tienes.
+                <Check size={17} /> El tipo de negocio que tienes
               </li>
               <li>
-                <Check size={17} /> Qué tarea te quita más tiempo hoy.
+                <Check size={17} /> Las tareas que consumen más tiempo
               </li>
               <li>
-                <Check size={17} /> Qué te gustaría que funcionara solo.
+                <Check size={17} /> Los procesos que quieres mejorar
               </li>
             </ul>
           </div>
@@ -313,7 +313,7 @@ function Index() {
         <div>
           <span className="vx-eyebrow">Preguntas frecuentes</span>
           <h2>
-            Antes de <em>empezar.</em>
+            Lo que debes saber <em>antes de empezar</em>
           </h2>
         </div>
         <div>

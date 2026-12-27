@@ -25,10 +25,10 @@ function SolucionesPage() {
           <div>
             <span className="vx-eyebrow">Casos que ya funcionan</span>
             <h1>
-              Probado en <em>la operación real.</em>
+              Soluciones <em>en funcionamiento</em>
             </h1>
           </div>
-          <p>Aplicamos el mismo enfoque a nuestro propio producto y a otros negocios.</p>
+          <p>Implementamos agentes en nuestro propio proyecto y en otros negocios.</p>
         </div>
         <CasesGrid />
         <div className="vx-section-cta">

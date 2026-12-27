@@ -7,13 +7,13 @@ export const Route = createFileRoute("/blog")({
       {
         name: "description",
         content:
-          "Consejos practicos para mejorar gestion, rentabilidad y operacion en negocios de transporte y servicios.",
+          "Consejos prácticos para mejorar la gestión, la rentabilidad y la operación en negocios de transporte y servicios.",
       },
       { property: "og:title", content: "Blog de Vrixora Solutions" },
       {
         property: "og:description",
         content:
-          "Articulos de Vrixora sobre control financiero, digitalizacion operativa y crecimiento de negocios.",
+          "Artículos de Vrixora sobre control financiero, digitalización de procesos y gestión de negocios.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.vrixora.com/blog" },
