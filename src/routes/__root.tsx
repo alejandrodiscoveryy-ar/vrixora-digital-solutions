@@ -254,7 +254,7 @@ function MobileBottomNav() {
   const location = useLocation();
   const hash = location.hash.replace(/^#/, "");
   const current =
-    location.pathname === "/"
+    location.pathname === "/" || location.pathname === "/presentacion"
       ? hash || ""
       : location.pathname === "/servicios"
         ? "servicios"
@@ -460,7 +460,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
   const showCorporateContact =
-    ["/", "/servicios", "/soluciones", "/soporte", "/blog"].includes(pathname) ||
+    ["/", "/presentacion", "/servicios", "/soluciones", "/soporte", "/blog"].includes(pathname) ||
     pathname.startsWith("/blog/");
   return (
     <QueryClientProvider client={queryClient}>

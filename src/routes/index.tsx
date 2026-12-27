@@ -1,4 +1,8 @@
-import { VRIXORA_SOCIAL_META } from "../lib/vrixora-social";
+import {
+  VRIXORA_SOCIAL_META,
+  VRIXORA_SHARE_TITLE,
+  VRIXORA_SHARE_DESCRIPTION,
+} from "../lib/vrixora-social";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -11,7 +15,7 @@ import {
   PackageCheck,
   PanelsTopLeft,
 } from "lucide-react";
-import { ModuleGrid, CasesGrid } from "../components/vrixora/sections";
+import { ModuleGrid, CasesGrid, FunctionsDiagram } from "../components/vrixora/sections";
 import { ContactButton } from "../components/vrixora/contact";
 import { NO_COMMITMENT, VRIXORA_EMAIL, VRIXORA_EMAIL_URL } from "../lib/vrixora-contact";
 
@@ -25,11 +29,11 @@ export const Route = createFileRoute("/")({
       ...VRIXORA_SOCIAL_META,
       { title },
       { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { property: "og:title", content: VRIXORA_SHARE_TITLE },
+      { property: "og:description", content: VRIXORA_SHARE_DESCRIPTION },
       { property: "og:url", content: "https://www.vrixora.com/" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
+      { name: "twitter:title", content: VRIXORA_SHARE_TITLE },
+      { name: "twitter:description", content: VRIXORA_SHARE_DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: "https://www.vrixora.com/" }],
   }),
@@ -74,7 +78,7 @@ const questions = [
   },
 ];
 
-function Index() {
+export function Index() {
   return (
     <div className="vx-home">
       <section className="vx-hero vx-shell" aria-labelledby="hero-title">
@@ -195,14 +199,13 @@ function Index() {
               Conocemos cómo funciona tu negocio e integramos agentes con las herramientas que ya
               utilizas o con las que necesites incorporar.
             </p>
-            <p>
-              Nuestros agentes responden consultas frecuentes, dan seguimiento a las ventas, ayudan
-              a cuadrar la caja, supervisan el inventario y preparan contenido.
-            </p>
             <p className="vx-inline-check">
               <Check size={18} /> No necesitas conocimientos técnicos.
             </p>
           </div>
+        </div>
+        <div className="vx-shell">
+          <FunctionsDiagram />
         </div>
       </section>
       <section id="servicios" className="vx-section vx-shell">
