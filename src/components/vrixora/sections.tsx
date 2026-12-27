@@ -101,7 +101,7 @@ export function FunctionsDiagram() {
 export function CasesGrid() {
   return (
     <div className="vx-cases">
-      <article id="tuktuk-control" className="vx-case vx-case-featured">
+      <article id="tuktuk-control" className="vx-case vx-case-featured relative">
         <div className="vx-case-art" aria-hidden="true">
           <CarFront className="vx-case-mobility" size={72} strokeWidth={1.25} />
           <div className="vx-case-route" />
@@ -110,12 +110,19 @@ export function CasesGrid() {
         </div>
         <div className="vx-case-content">
           <span className="vx-eyebrow">Proyecto propio</span>
-          <h3>TukTuk</h3>
+          <h3>
+            <a href="/tuktuk" className="after:absolute after:inset-0 after:z-10">
+              TukTuk
+            </a>
+          </h3>
           <p>
             Atención a clientes y conductores, operación diaria, contenido y reportes. Lo que
             ofrecemos a otros es lo que ya probamos en casa, todos los días.
           </p>
-          <div className="vx-case-links">
+          <div className="vx-case-links relative z-20">
+            <a href="/tuktuk">
+              Ver TukTuk <ArrowUpRight size={15} />
+            </a>
             <a href={TUKTUK_CLIENT_URL}>
               Acceso Cliente <ArrowUpRight size={15} />
             </a>

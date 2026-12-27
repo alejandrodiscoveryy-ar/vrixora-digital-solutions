@@ -18,5 +18,4 @@ export const VRIXORA_SOCIAL_META = [
 ];
 
 export const VRIXORA_SHARE_TITLE = "Aplicaciones inteligentes para negocios inteligentes";
-export const VRIXORA_SHARE_DESCRIPTION =
-  "Nos encargamos de las tareas que consumen tu tiempo para que puedas dedicarlo a hacer crecer tu negocio.";
+export const VRIXORA_SHARE_DESCRIPTION = "Déjalos trabajar, enfócate en crecer";
