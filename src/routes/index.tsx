@@ -87,8 +87,11 @@ export function Index() {
             <span className="vx-dot" /> Implementación · Gestión · Inteligencia artificial
           </span>
           <h1 id="hero-title">
-            Agentes de inteligencia artificial <em>para la gestión de tu negocio</em>
+            Aplicaciones inteligentes <em>para negocios inteligentes</em>
           </h1>
+          <p className="vx-hero-subtitle">
+            Agentes de inteligencia artificial para la gestión de tu negocio
+          </p>
           <p className="vx-hero-description">
             Vrixora implementa y gestiona agentes que atienden clientes, dan seguimiento a las
             ventas, organizan la operación y generan reportes. Tú decides, el trabajo repetitivo
