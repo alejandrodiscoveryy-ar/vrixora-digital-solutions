@@ -81,7 +81,7 @@ export function CasesGrid() {
               Acceso Cliente <ArrowUpRight size={15} />
             </a>
             <a href={TUKTUK_DRIVER_URL}>
-              Acceso Conductor <ArrowUpRight size={15} />
+              Descargar app conductor <ArrowUpRight size={15} />
             </a>
           </div>
         </div>
@@ -94,12 +94,7 @@ export function CasesGrid() {
           </span>
         </div>
         <div className="vx-case-content">
-          <span className="vx-eyebrow">Implementación a medida</span>
-          <h3>Una mipyme</h3>
-          <p>
-            El servicio ya está implementado y funcionando en su operación diaria, con los módulos
-            que su negocio necesitaba.
-          </p>
+          <h3>Implementación en mipymes y pymes</h3>
         </div>
       </article>
     </div>

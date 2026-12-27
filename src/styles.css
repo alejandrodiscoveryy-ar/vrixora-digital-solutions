@@ -156,24 +156,11 @@
   text-decoration: none;
 }
 .vx-brand img {
-  width: 41px;
+  width: 172px;
   height: auto;
+  max-width: 100%;
   object-fit: contain;
-}
-.vx-brand > span {
-  font-size: 23px;
-  font-weight: 680;
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-.vx-brand small {
   display: block;
-  font-size: 8px;
-  font-weight: 550;
-  margin-top: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: var(--vx-soft);
 }
 .vx-nav {
   display: flex;
@@ -377,140 +364,158 @@
   color: var(--vx-cyan);
   flex-shrink: 0;
 }
+/* Diagram uses the supplied vector mark and readable module tiles. */
 .vx-hero-visual {
   position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   min-width: 0;
-  aspect-ratio: 1.06;
+  min-height: 340px;
+  aspect-ratio: 1.07;
   isolation: isolate;
-  border-radius: 32px;
+  border-radius: 25px;
   overflow: hidden;
-  border: 1px solid #00e9f025;
-  background: radial-gradient(ellipse at 52% 48%, #1a4650 0%, #11242f 35%, #0c1721 73%);
-}
-.vx-hero-visual:before {
-  content: "";
-  position: absolute;
-  inset: 0;
+  border: 1px solid #28e1e739;
   background:
-    linear-gradient(90deg, #b4f7fa09 1px, transparent 1px),
-    linear-gradient(#b4f7fa09 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse, #000, transparent 75%);
-}
-.vx-orbit {
-  border: 1px solid #83eef32b;
-  position: absolute;
-  inset: 50%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  width: 70%;
-  aspect-ratio: 1;
-}
-.vx-orbit-b {
-  width: 89%;
-  border-style: dashed;
-  opacity: 0.55;
-}
-.vx-orbit-c {
-  width: 50%;
-  opacity: 0.65;
-}
-.vx-visual-center {
-  position: absolute;
-  left: 50%;
-  top: 49%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: 40%;
-  aspect-ratio: 1;
-  border: 1px solid #7fe8ec54;
-  border-radius: 50%;
-  justify-content: center;
-  background: #0d2632;
+    radial-gradient(ellipse at 50% 49%, #164750 0%, #10232e 35%, transparent 72%),
+    linear-gradient(145deg, #122333, #0b1621 70%);
   box-shadow:
-    0 0 60px #00e9f02b,
-    inset 0 0 40px #00e9f00c;
+    0 26px 65px #0005,
+    inset 0 1px 0 #ffffff13;
 }
-.vx-visual-center img {
-  width: 38%;
-  height: auto;
-}
-.vx-visual-center > span {
-  font-size: clamp(15px, 2.3vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  margin-top: 4px;
-}
-.vx-visual-center small {
-  font-size: clamp(7px, 0.9vw, 12px);
-  color: #a6c7d0;
-  margin-top: 3px;
-}
-.vx-node {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 12px;
-  border: 1px solid #7fe8ec36;
-  border-radius: 11px;
-  background: #12232eea;
-  box-shadow: 0 6px 22px #0004;
-  color: #dbe9ee;
-  font-size: 13px;
-  font-weight: 550;
-  white-space: nowrap;
-}
-.vx-node svg {
-  color: var(--vx-cyan);
-  width: 21px;
-  height: 21px;
-}
-.vx-node-a {
-  top: 11%;
-  left: 34%;
-}
-.vx-node-b {
-  top: 35%;
-  right: 5%;
-}
-.vx-node-c {
-  bottom: 19%;
-  right: 9%;
-}
-.vx-node-d {
-  bottom: 17%;
-  left: 6%;
-}
-.vx-node-e {
-  top: 36%;
-  left: 3%;
-}
-.vx-visual-footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+.vx-diagram-head {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 14px 17px;
+  padding: 16px 19px;
+  border-bottom: 1px solid #8deef21b;
+  color: #c4dbe0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.vx-diagram-head > span:last-child {
+  color: #78f2da;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.vx-diagram-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #76f4ce;
+  box-shadow: 0 0 12px #76f4ce88;
+}
+.vx-diagram {
+  position: relative;
+  min-height: 265px;
+  background-image: radial-gradient(#88d8dd20 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+}
+.vx-links-graphic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vx-visual-center {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border: 1px solid #71f5f570;
+  border-radius: 24%;
+  background: linear-gradient(145deg, #153743, #0f202b);
+  box-shadow:
+    0 0 46px #00e9f033,
+    inset 0 1px 0 #d0ffff22,
+    0 12px 25px #0005;
+}
+.vx-visual-center img {
+  width: 46%;
+  height: auto;
+  filter: drop-shadow(0 0 12px #00e9f03b);
+}
+.vx-visual-center small {
+  color: #c8e1e7;
+  font-size: clamp(10px, 1.1vw, 15px);
+  line-height: 1.23;
+  font-weight: 610;
+}
+.vx-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 25.5%;
+  min-height: 68px;
+  padding: 10px 4px;
+  border: 1px solid #6ad9de3b;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #1a3542, #101f2b);
+  box-shadow:
+    0 9px 18px #0004,
+    inset 0 1px 0 #ffffff0e;
+  color: #e1edf2;
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.vx-node svg {
+  color: #88fded;
+  width: 22px;
+  height: 22px;
+}
+.vx-node-a {
+  top: 12%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.vx-node-b {
+  top: 34%;
+  right: 3%;
+}
+.vx-node-c {
+  top: 78%;
+  right: 3%;
+}
+.vx-node-d {
+  top: 78%;
+  left: 3%;
+}
+.vx-node-e {
+  top: 34%;
+  left: 3%;
+}
+.vx-visual-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 17px;
   background: #0b151fd6;
   border-top: 1px solid #00e9f025;
   color: #c7dde5;
-  font-size: 10px;
-}
-.vx-visual-footer .vx-dot {
-  margin-right: -2px;
+  font-size: 11px;
 }
 .vx-visual-footer span:last-child {
   margin-left: auto;
-  color: #827f89;
+  color: #a4b7c0;
 }
 .vx-section {
   padding-block: 70px;
@@ -882,17 +887,8 @@
     min-height: 530px;
     gap: 20px;
   }
-  .vx-node {
-    font-size: 11px;
-    padding: 8px;
-    gap: 5px;
-  }
-  .vx-node svg {
-    width: 17px;
-    height: 17px;
-  }
 }
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   .vx-shell {
     width: calc(100% - 36px);
   }
@@ -905,9 +901,6 @@
   }
   .vx-menu-toggle {
     display: flex;
-  }
-  .vx-brand img {
-    width: 33px;
   }
   .vx-brand > span {
     font-size: 20px;
@@ -932,9 +925,6 @@
   .vx-hero-visual {
     width: min(100%, 465px);
     margin-inline: auto;
-  }
-  .vx-node-a {
-    left: 35%;
   }
   .vx-visual-center > span {
     font-size: 25px;
@@ -1025,14 +1015,6 @@
   .vx-shell {
     width: calc(100% - 28px);
   }
-  .vx-node {
-    font-size: 9px;
-    padding: 7px;
-  }
-  .vx-node svg {
-    width: 14px;
-    height: 14px;
-  }
   .vx-visual-center > span {
     font-size: 21px;
   }
@@ -1068,4 +1050,263 @@
 }
 html:has(.vx-wa-float) {
   scroll-padding-bottom: 85px;
+}
+
+/* Corporate shell. Product/legal routes retain their original layout. */
+.vx-corporate-frame {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0a121b;
+}
+.vx-corporate-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.vx-bottom-nav {
+  display: none;
+}
+.vx-mobile-drawer {
+  display: none;
+}
+.vx-hero-primary {
+  display: grid;
+  gap: 10px;
+}
+.vx-no-commitment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c9f7ee;
+  font-size: 13px;
+  font-weight: 650;
+}
+.vx-no-commitment svg {
+  color: #66e9c8;
+  flex-shrink: 0;
+}
+.vx-footer .vx-brand img {
+  width: 164px;
+}
+.vx-footer-bottom {
+  white-space: normal;
+}
+@media (min-width: 1025px) {
+  .vx-corporate-scroll {
+    padding-inline: 74px;
+  }
+  .vx-wa-float {
+    right: 12px;
+    bottom: 24px;
+  }
+  .vx-hero {
+    gap: clamp(20px, 2.5vw, 36px);
+  }
+}
+@media (max-width: 1024px) {
+  /* Separate content viewport and dock; WhatsApp never sits above active content. */
+  body:has(.vx-corporate-frame) {
+    overflow: hidden;
+  }
+  .vx-corporate-frame {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .vx-corporate-frame .vx-header {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 80;
+  }
+  .vx-corporate-frame .vx-header-inner {
+    min-height: 68px;
+  }
+  .vx-brand img {
+    width: 158px;
+  }
+  .vx-corporate-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    scroll-padding-top: 12px;
+  }
+  .vx-corporate-scroll > main {
+    flex-shrink: 0;
+  }
+  .vx-corporate-scroll .vx-home section[id] {
+    scroll-margin-top: 12px;
+  }
+  .vx-bottom-nav {
+    display: flex;
+    flex: 0 0 auto;
+    width: 100%;
+    align-items: stretch;
+    padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom, 0px))
+      max(8px, env(safe-area-inset-left));
+    background: #0e1923;
+    border-top: 1px solid #a5d9de22;
+    box-shadow: 0 -7px 25px #0003;
+    min-height: calc(68px + env(safe-area-inset-bottom, 0px));
+    z-index: 75;
+  }
+  .vx-bottom-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex: 1;
+    gap: 2px;
+  }
+  .vx-bottom-tabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    color: #b2c2cc;
+    min-width: 0;
+    min-height: 52px;
+    border-radius: 11px;
+    font-size: clamp(9px, 2.75vw, 12px);
+    font-weight: 550;
+    line-height: 1.1;
+  }
+  .vx-bottom-tabs a[aria-current] {
+    color: #74f3eb;
+    background: #00e9f014;
+  }
+  .vx-bottom-tabs a:focus-visible {
+    outline: 2px solid #00e9f0;
+    outline-offset: -2px;
+  }
+  .vx-bottom-wa-space {
+    flex: 0 0 64px;
+  }
+  .vx-wa-float {
+    z-index: 76;
+    right: max(13px, calc(env(safe-area-inset-right, 0px) + 8px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+    box-shadow: 0 6px 17px #0006;
+  }
+  .vx-wa-float svg {
+    width: 28px;
+    height: 28px;
+  }
+  .vx-wa-float:hover {
+    transform: none;
+  }
+  .vx-mobile-drawer[open] {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(83vw, 355px);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    background: #101c27;
+    color: #e8f1f5;
+    border: 0;
+    border-left: 1px solid #90edf224;
+    box-shadow: -18px 0 45px #0006;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .vx-mobile-drawer::backdrop {
+    background: #05090f85;
+    backdrop-filter: blur(2px);
+  }
+  .vx-drawer-body {
+    min-height: 100%;
+    padding: 19px 19px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .vx-drawer-heading {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+  }
+  .vx-drawer-heading .vx-brand img {
+    width: min(155px, 44vw);
+  }
+  .vx-drawer-heading button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid #ffffff16;
+    border-radius: 10px;
+  }
+  #vx-mobile-nav {
+    display: grid;
+    gap: 5px;
+  }
+  #vx-mobile-nav a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 12px;
+    border-radius: 9px;
+    color: #dbe8ed;
+    font-size: 15px;
+  }
+  #vx-mobile-nav a:hover,
+  #vx-mobile-nav a:focus-visible {
+    color: #78f6ef;
+    background: #00e9f014;
+  }
+  #vx-mobile-nav svg {
+    color: #74cfd6;
+    flex-shrink: 0;
+  }
+  .vx-footer {
+    padding-bottom: 28px;
+  }
+  .vx-hero-primary {
+    width: fit-content;
+  }
+  .vx-hero-actions {
+    align-items: flex-start;
+  }
+  .vx-home .vx-hero-visual {
+    max-width: 540px;
+  }
+}
+@media (max-width: 370px) {
+  .vx-hero-primary {
+    width: 100%;
+  }
+  .vx-diagram-head {
+    padding: 12px 10px;
+    font-size: 8px;
+  }
+  .vx-node {
+    font-size: 10px;
+    min-height: 58px;
+    gap: 4px;
+  }
+  .vx-node svg {
+    width: 18px;
+    height: 18px;
+  }
+  .vx-visual-center small {
+    font-size: 10px;
+  }
+  .vx-footer .vx-brand img {
+    width: 145px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-corporate-scroll {
+    scroll-behavior: auto;
+  }
 }
