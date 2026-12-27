@@ -238,6 +238,7 @@ const corporateLinks = [
   { to: "/#servicios", label: "Servicios" },
   { to: "/#como-trabajamos", label: "Cómo trabajamos" },
   { to: "/#casos", label: "Casos" },
+  { to: "/tuktuk", label: "TukTuk" },
   { to: "/#contacto", label: "Contacto" },
 ];
 
@@ -365,7 +366,7 @@ function Footer() {
           <h2>TukTuk</h2>
           <a href={TUKTUK_CLIENT_URL}>Cliente</a>
           <a href={TUKTUK_DRIVER_URL}>Descargar app conductor</a>
-          <Link to="/tuktuk">TukTuk Control</Link>
+          <a href="/tuktuk">TukTuk Control</a>
         </div>
         <div>
           <h2>Información</h2>
