@@ -22,6 +22,8 @@ import {
 import { ContactButton } from "../components/vrixora/contact";
 import {
   TUKTUK_CLIENT_URL,
+  TUKTUK_SUPPORT_WHATSAPP_URL,
+  isTuktukBlogPath,
   TUKTUK_DRIVER_URL,
   VRIXORA_EMAIL,
   VRIXORA_EMAIL_URL,
@@ -188,6 +190,7 @@ function Nav() {
               {l.label}
             </a>
           ))}
+          <Link to="/blog">Blog</Link>
         </nav>
         <button
           className="vx-menu-toggle"
@@ -474,7 +477,13 @@ function RootComponent() {
             <Footer />
           </div>
           <MobileBottomNav />
-          <ContactButton floating>Habla con Vrixora</ContactButton>
+          {isTuktukBlogPath(pathname) ? (
+            <ContactButton floating href={TUKTUK_SUPPORT_WHATSAPP_URL}>
+              Habla con TukTuk
+            </ContactButton>
+          ) : (
+            <ContactButton floating>Habla con Vrixora</ContactButton>
+          )}
         </div>
       ) : (
         <div className="flex min-h-screen flex-col">

@@ -1,3 +1,5 @@
+import { TUKTUK_CLIENT_BLOG_SLUG, TUKTUK_CONDUCTOR_BLOG_SLUG } from "../lib/vrixora-contact";
+
 export type BlogSubSection = {
   title: string;
   paragraphs?: string[];
@@ -19,6 +21,9 @@ export type BlogPost = {
   category: string;
   publishedAt: string;
   readingMinutes: number;
+  audience?: "cliente" | "conductor" | "vrixora";
+  coverCaption?: string;
+  supportingImage?: { src: string; alt: string };
   author: "Vrixora Solutions";
   coverImage: string;
   coverAlt: string;
@@ -31,62 +36,209 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "como-saber-si-tu-negocio-genera-ganancias",
-    title: "Como saber si tu negocio realmente esta generando ganancias",
+    slug: TUKTUK_CLIENT_BLOG_SLUG,
+    title: "TukTuk Cliente: solicita tu viaje en La Habana",
     summary:
-      "Aprende una forma practica de medir rentabilidad con indicadores simples para tomar decisiones sin depender de intuicion.",
+      "Pide un traslado o un servicio de mensajería, consulta el importe y elige la modalidad que necesitas desde el navegador de tu celular.",
+    category: "TukTuk Cliente",
+    publishedAt: "2026-12-27",
+    readingMinutes: 3,
+    audience: "cliente",
+    author: "Vrixora Solutions",
+    coverImage: "/blog/tuktuk-cliente-oficial.jpg",
+    coverAlt:
+      "Pieza oficial de TukTuk Cliente sobre el Malecón de La Habana con el mensaje Solicita tu viaje",
+    supportingImage: {
+      src: "/blog/tuktuk-cliente-contacto.jpg",
+      alt: "Tarjeta oficial de atención al cliente de TukTuk para solicitar viajes o mensajería",
+    },
+    seoTitle: "TukTuk Cliente: solicita tu viaje en La Habana | Vrixora",
+    seoDescription:
+      "Solicita viajes y mensajería en La Habana con TukTuk Cliente. Conoce los pasos, modalidades y el canal de atención.",
+    canonicalPath: `/blog/${TUKTUK_CLIENT_BLOG_SLUG}`,
+    ogImage: "https://www.vrixora.com/blog/tuktuk-cliente-oficial.jpg",
+    sections: [
+      {
+        title: "Una forma directa de solicitar un traslado",
+        paragraphs: [
+          "TukTuk conecta a personas que necesitan trasladarse o enviar un paquete con conductores que trabajan con sus propios vehículos en La Habana. Puedes solicitar el servicio directamente desde TukTuk Cliente o pedir ayuda a nuestro equipo de atención.",
+          "La aplicación web se abre desde el navegador del celular. No hace falta descargar TukTuk Conductor para pedir un viaje: cada aplicación tiene una función diferente.",
+        ],
+      },
+      {
+        title: "Cómo solicitar tu viaje",
+        bullets: [
+          "Abre TukTuk Cliente e indica si necesitas un traslado de pasajeros o mensajería.",
+          "Selecciona el punto de recogida y el destino. Si necesitas una parada intermedia, agrégala antes de confirmar el recorrido.",
+          "Indica la modalidad compatible con el servicio y, si corresponde, cuántas personas viajan.",
+          "Revisa el recorrido y el importe que muestra la aplicación antes de enviar la solicitud.",
+        ],
+        paragraphs: [
+          "Una solicitud no equivale a una carrera confirmada. La asignación depende de la disponibilidad de conductores compatibles y cercanos.",
+        ],
+      },
+      {
+        title: "El vehículo que se ajusta a tu recorrido",
+        paragraphs: [
+          "Disponemos de modalidades como moto, triciclo, auto, bicitaxi y auto de confort. La aplicación muestra las opciones que correspondan según el recorrido, la modalidad y la disponibilidad del servicio.",
+          "Para un envío de mensajería, indica qué necesitas trasladar y facilita los datos necesarios para coordinar la recogida y la entrega. Para un viaje que requiere atención personalizada, puedes escribirnos por WhatsApp.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: TUKTUK_CONDUCTOR_BLOG_SLUG,
+    title: "TukTuk Conductor: trabaja con tu propio vehículo",
+    summary:
+      "Conoce cómo registrarte, activar tu disponibilidad, recibir solicitudes compatibles y gestionar las comisiones desde tu billetera.",
+    category: "TukTuk Conductor",
+    publishedAt: "2026-12-27",
+    readingMinutes: 3,
+    audience: "conductor",
+    author: "Vrixora Solutions",
+    coverImage: "/blog/tuktuk-conductor-oficial.jpg",
+    coverAlt: "Arte oficial de TukTuk Conductor para triciclos con el crédito inicial de 500 CUP",
+    coverCaption:
+      "Imagen promocional. Los importes ilustran la interfaz; no representan una garantía de ingresos.",
+    seoTitle: "TukTuk Conductor: trabaja con tu propio vehículo | Vrixora",
+    seoDescription:
+      "Regístrate en TukTuk Conductor, completa tu perfil y recibe solicitudes según la ubicación y modalidad de tu vehículo.",
+    canonicalPath: `/blog/${TUKTUK_CONDUCTOR_BLOG_SLUG}`,
+    ogImage: "https://www.vrixora.com/blog/tuktuk-conductor-oficial.jpg",
+    sections: [
+      {
+        title: "Tu vehículo, tus decisiones",
+        paragraphs: [
+          "TukTuk Conductor te permite trabajar con tu propio vehículo y decidir qué solicitudes deseas aceptar. No es una oferta de empleo con vehículo asignado ni garantiza un número de carreras. La plataforma conecta solicitudes de pasajeros y mensajería con conductores cercanos y compatibles.",
+          "La operación se desarrolla en La Habana. Puedes registrarte con las modalidades habilitadas en la aplicación, siempre que tu vehículo cumpla sus requisitos.",
+        ],
+      },
+      {
+        title: "Antes de comenzar",
+        bullets: [
+          "Descarga TukTuk Conductor desde el enlace oficial e inicia sesión con tu cuenta de Google.",
+          "Completa tu perfil con tus datos, un número de contacto válido y una foto clara de tu rostro. Una inicial de Google o una foto del vehículo no sustituyen tu retrato.",
+          "Registra tu vehículo y verifica que tu perfil esté habilitado.",
+          "Selecciona Trabajando y mantén la conexión a Internet, la ubicación precisa y las alertas de carreras activadas.",
+        ],
+      },
+      {
+        title: "Cómo funciona el radar y la billetera",
+        paragraphs: [
+          "El radar prioriza las solicitudes cercanas a tu ubicación y compatibles con tu vehículo para evitar desplazamientos innecesarios. Antes de aceptar, revisa la información y el importe del servicio. Después, completa el recorrido y finalízalo en la aplicación.",
+          "La comisión general de TukTuk es del 15 % por carrera realizada. Para comenzar, los conductores elegibles disponen de hasta 500 CUP de crédito para cubrir la comisión de su primera carrera. Es crédito para la comisión, no dinero que puedas retirar. Si la comisión supera el crédito disponible o ya lo utilizaste, necesitarás saldo adicional y deberás regularizar el crédito cuando corresponda.",
+          "Desde Billetera puedes consultar el saldo disponible y solicitar una recarga cuando la necesites. La cantidad de viajes y los ingresos dependen de la demanda y de los servicios que decidas aceptar.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "agentes-inteligencia-artificial-gestion-pymes-mipymes",
+    title: "Agentes de inteligencia artificial para pymes y mipymes",
+    summary:
+      "Vrixora implementa y gestiona agentes a la medida de tu negocio para automatizar tareas, organizar operaciones y dar seguimiento a tus clientes.",
+    category: "Vrixora Solutions",
+    publishedAt: "2026-12-27",
+    readingMinutes: 4,
+    audience: "vrixora",
+    author: "Vrixora Solutions",
+    coverImage: "/vrixora-social-card-v3.jpg",
+    coverAlt: "Vrixora Solutions: Aplicaciones inteligentes para negocios inteligentes",
+    seoTitle: "Agentes de inteligencia artificial para pymes y mipymes | Vrixora",
+    seoDescription:
+      "Conoce los módulos de automatización y gestión de Vrixora Solutions para pymes y mipymes. Solicita un diagnóstico sin compromiso.",
+    canonicalPath: "/blog/agentes-inteligencia-artificial-gestion-pymes-mipymes",
+    ogImage: "https://www.vrixora.com/vrixora-social-card-v3.jpg",
+    sections: [
+      {
+        title: "Aplicaciones inteligentes para negocios inteligentes",
+        paragraphs: [
+          "Atender consultas, revisar pedidos, dar seguimiento a las ventas y consolidar datos son tareas que cada día consumen parte del tiempo de un negocio. Vrixora implementa y gestiona agentes de inteligencia artificial para apoyar esos procesos y que puedas concentrarte en hacer crecer tu empresa.",
+          "No se trata de contratar un paquete de herramientas idéntico para todos. Cada cliente define sus necesidades y selecciona las funciones que necesita.",
+        ],
+      },
+      {
+        title: "Qué funciones podemos integrar",
+        bullets: [
+          "Atención al cliente: respuestas a consultas frecuentes y derivación de casos que requieren intervención humana.",
+          "Ventas y facturación: seguimiento de pedidos, estados y cobros, según los sistemas autorizados por la empresa.",
+          "Contabilidad y gestión económica: apoyo al registro, organización y análisis de ingresos, gastos y reportes. Las decisiones y responsabilidades profesionales siguen en manos del equipo correspondiente.",
+          "Operaciones: seguimiento de inventarios, movimientos de almacén, alertas de reposición y cierres de caja.",
+          "Marketing y redes sociales: preparación de contenido, calendarios y seguimiento de publicaciones, con aprobación del cliente.",
+        ],
+      },
+      {
+        title: "Cómo se implementa el servicio",
+        paragraphs: [
+          "Empezamos con un diagnóstico para entender cómo trabaja tu negocio, qué herramientas utiliza y qué información puede consultar el agente. Después definimos una propuesta a medida, realizamos una prueba supervisada y acordamos la gestión y el soporte necesarios.",
+          "El cliente define quién puede acceder a sus datos y qué decisiones requieren su autorización. Las tareas sensibles deben quedar sujetas a revisión o autorización humana según el proceso acordado.",
+        ],
+      },
+      {
+        title: "Nuestra experiencia con TukTuk",
+        paragraphs: [
+          "TukTuk es uno de los proyectos propios en los que Vrixora pone en práctica este enfoque de gestión y automatización.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "como-saber-si-tu-negocio-genera-ganancias",
+    title: "Cómo saber si tu negocio realmente está generando ganancias",
+    summary:
+      "Aprende una forma práctica de medir rentabilidad con indicadores simples para tomar decisiones sin depender de intuición.",
     category: "Finanzas para negocios",
     publishedAt: "2026-07-30",
     readingMinutes: 7,
     author: "Vrixora Solutions",
     coverImage: "/blog/negocio-generando-ganancias.jpg",
-    coverAlt: "Analisis de rentabilidad en un negocio de transporte",
-    seoTitle: "Como saber si tu negocio genera ganancias | Blog Vrixora",
+    coverAlt: "Análisis de rentabilidad en un negocio de transporte",
+    seoTitle: "Cómo saber si tu negocio genera ganancias | Blog Vrixora",
     seoDescription:
-      "Guia clara para calcular utilidad real, punto de equilibrio y flujo de caja para saber si tu negocio gana dinero de verdad.",
+      "Guía clara para calcular utilidad real, punto de equilibrio y flujo de caja para saber si tu negocio gana dinero de verdad.",
     canonicalPath: "/blog/como-saber-si-tu-negocio-genera-ganancias",
     ogImage: "https://www.vrixora.com/blog/negocio-generando-ganancias.jpg",
     sections: [
       {
         title: "Empieza por separar ingresos, costos y gastos",
         paragraphs: [
-          "Muchos negocios confunden vender mas con ganar mas. El primer paso es separar en categorias lo que entra y lo que sale.",
-          "Si no distingues costos directos de operacion y gastos generales, el resultado que ves puede estar inflado y llevarte a decisiones equivocadas.",
+          "Muchos negocios confunden vender más con ganar más. El primer paso es separar en categorías lo que entra y lo que sale.",
+          "Si no distingues costos directos de operación y gastos generales, el resultado que ves puede estar inflado y llevarte a decisiones equivocadas.",
         ],
         bullets: [
           "Ingresos: todo lo cobrado por tus servicios.",
           "Costos directos: combustible, mantenimiento, comisiones o pagos vinculados al servicio.",
-          "Gastos operativos: telefono, internet, alquiler, salarios administrativos y otros fijos.",
+          "Gastos operativos: teléfono, internet, alquiler, salarios administrativos y otros fijos.",
         ],
       },
       {
         title: "Calcula utilidad bruta y utilidad neta cada semana",
         paragraphs: [
-          "La utilidad bruta te muestra si tu operacion principal es saludable. La utilidad neta te confirma si el negocio completo esta siendo rentable.",
-          "Haz este corte semanalmente para detectar desviaciones rapido, no solo al cierre del mes.",
+          "La utilidad bruta te muestra si tu operación principal es saludable. El resultado neto, después de todos los gastos e impuestos que correspondan, ayuda a evaluar si el negocio es rentable.",
+          "Haz este corte semanalmente para detectar desviaciones rápido, no solo al cierre del mes.",
         ],
         bullets: [
           "Utilidad bruta = ingresos - costos directos.",
-          "Utilidad neta = utilidad bruta - gastos operativos.",
+          "Resultado antes de impuestos = utilidad bruta - gastos operativos y otros gastos aplicables.",
           "Si la utilidad neta cae por dos semanas seguidas, revisa precios, rutas y gastos recurrentes.",
         ],
       },
       {
         title: "Controla flujo de caja y punto de equilibrio",
         paragraphs: [
-          "Un negocio puede ser rentable en papel y aun asi quedarse sin efectivo. Por eso debes mirar flujo de caja y punto de equilibrio en paralelo.",
+          "Un negocio puede ser rentable en papel y aun así quedarse sin efectivo. Por eso debes mirar flujo de caja y punto de equilibrio en paralelo.",
         ],
         subSections: [
           {
             title: "Flujo de caja",
             paragraphs: [
-              "Registra cuando realmente cobras y cuando realmente pagas. Esta vista evita sorpresas de liquidez.",
+              "Registra cuándo realmente cobras y cuándo realmente pagas. Esta vista evita sorpresas de liquidez.",
             ],
           },
           {
             title: "Punto de equilibrio",
             paragraphs: [
-              "Define cuantas ventas o servicios necesitas para cubrir todos tus costos. A partir de ese punto, lo adicional es ganancia.",
+              "Define cuántas ventas o servicios necesitas para cubrir todos tus costos. Una vez cubiertos los costos, cada venta adicional aporta su margen después de los costos variables.",
             ],
           },
         ],
@@ -97,9 +249,9 @@ export const blogPosts: BlogPost[] = [
           "No necesitas un sistema complejo para empezar. Necesitas consistencia en los datos y foco en pocos indicadores clave.",
         ],
         bullets: [
-          "Margen neto (%): utilidad neta / ingresos.",
+          "Margen neto (%): (utilidad neta / ingresos) × 100.",
           "Costo por servicio: costos directos / cantidad de servicios.",
-          "Variacion semanal de gastos: ayuda a detectar fugas rapido.",
+          "Variación semanal de gastos: ayuda a detectar fugas rápido.",
         ],
         links: [
           { label: "Conoce nuestros servicios", href: "/servicios" },
@@ -110,26 +262,26 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ventajas-de-digitalizar-la-gestion-de-un-vehiculo-electrico",
-    title: "Ventajas de digitalizar la gestion de un vehiculo electrico",
+    title: "Ventajas de digitalizar la gestión de un vehículo eléctrico",
     summary:
-      "Descubre como pasar de libretas a registros digitales mejora control, reduce errores y acelera decisiones operativas.",
-    category: "Operacion y productividad",
+      "Descubre cómo pasar de libretas a registros digitales mejora control, reduce errores y acelera decisiones operativas.",
+    category: "Operación y productividad",
     publishedAt: "2026-07-24",
     readingMinutes: 6,
     author: "Vrixora Solutions",
     coverImage: "/blog/ventajas-digitalizar-vehiculo-electrico.jpg",
-    coverAlt: "Gestion digital de vehiculo electrico con panel de indicadores",
-    seoTitle: "Ventajas de digitalizar la gestion de un vehiculo electrico | Vrixora",
+    coverAlt: "Gestión digital de vehículo eléctrico con panel de indicadores",
+    seoTitle: "Ventajas de digitalizar la gestión de un vehículo eléctrico | Vrixora",
     seoDescription:
-      "Beneficios concretos de registrar ingresos, gastos, kilometraje y mantenimiento en una app para operar con mas control.",
+      "Beneficios concretos de registrar ingresos, gastos, kilometraje y mantenimiento en una app para operar con más control.",
     canonicalPath: "/blog/ventajas-de-digitalizar-la-gestion-de-un-vehiculo-electrico",
     ogImage: "https://www.vrixora.com/blog/ventajas-digitalizar-vehiculo-electrico.jpg",
     sections: [
       {
-        title: "Dejar el papel reduce errores desde el primer dia",
+        title: "Dejar el papel reduce errores desde el primer día",
         paragraphs: [
-          "Las notas manuales suelen perderse, duplicarse o quedar incompletas. En operacion diaria, eso afecta tus decisiones financieras.",
-          "Con una herramienta digital, cada registro queda con estructura y fecha, lo que facilita revisar y comparar informacion.",
+          "Las notas manuales suelen perderse, duplicarse o quedar incompletas. En operación diaria, eso afecta tus decisiones financieras.",
+          "Con una herramienta digital, cada registro queda con estructura y fecha, lo que facilita revisar y comparar información.",
         ],
       },
       {
@@ -138,15 +290,15 @@ export const blogPosts: BlogPost[] = [
           "Cuando los datos se registran en el momento, puedes ver resultados de la jornada sin esperar al cierre del mes.",
         ],
         bullets: [
-          "Identificas rutas o turnos mas rentables.",
+          "Identificas rutas o turnos más rentables.",
           "Detectas picos de gasto en combustible o mantenimiento.",
           "Ajustas precios y metas con datos reales.",
         ],
       },
       {
-        title: "Mejoras mantenimiento y vida util del vehiculo",
+        title: "Mejoras mantenimiento y vida útil del vehículo",
         paragraphs: [
-          "Un historial digital ayuda a no depender de memoria para saber cuando toca servicio, cambio de piezas o revision de bateria.",
+          "Un historial digital ayuda a no depender de memoria para saber cuándo toca servicio, cambio de piezas o revisión de batería.",
         ],
         subSections: [
           {
@@ -157,18 +309,18 @@ export const blogPosts: BlogPost[] = [
             ],
           },
           {
-            title: "Control de bateria",
+            title: "Control de batería",
             paragraphs: [
-              "Registrar voltaje de forma periodica permite anticipar caidas de rendimiento y planificar reemplazos.",
+              "Registrar voltaje de forma periódica permite anticipar caídas de rendimiento y planificar reemplazos.",
             ],
           },
         ],
       },
       {
-        title: "La sincronizacion aporta continuidad operativa",
+        title: "La sincronización aporta continuidad operativa",
         paragraphs: [
-          "Trabajar sin conexion y sincronizar despues permite operar en calles con cobertura inestable sin perder trazabilidad.",
-          "Ademas, contar con respaldo facilita recuperacion de datos ante cambio o perdida de dispositivo.",
+          "Las herramientas con funciones sin conexión pueden registrar ciertos datos al perder cobertura y sincronizarlos cuando vuelve Internet. Las solicitudes de viaje en tiempo real requieren conexión.",
+          "Además, contar con respaldo facilita recuperación de datos ante cambio o pérdida de dispositivo.",
         ],
         links: [
           { label: "Ver TukTuk Control", href: "/tuktuk" },
@@ -179,10 +331,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "como-controlar-ingresos-y-gastos-en-transporte",
-    title: "Como controlar los ingresos y gastos de un negocio de transporte",
+    title: "Cómo controlar los ingresos y gastos de un negocio de transporte",
     summary:
-      "Una metodologia practica para registrar operaciones diarias, organizar categorias y mejorar margen con decisiones basadas en datos.",
-    category: "Gestion financiera",
+      "Una metodología práctica para registrar operaciones diarias, organizar categorías y mejorar margen con decisiones basadas en datos.",
+    category: "Gestión financiera",
     publishedAt: "2026-07-18",
     readingMinutes: 8,
     author: "Vrixora Solutions",
@@ -190,54 +342,54 @@ export const blogPosts: BlogPost[] = [
     coverAlt: "Registro diario de ingresos y gastos en negocio de transporte",
     seoTitle: "Control de ingresos y gastos para transporte | Blog Vrixora",
     seoDescription:
-      "Guia paso a paso para organizar finanzas de un negocio de transporte y tomar mejores decisiones con informacion diaria.",
+      "Guía paso a paso para organizar finanzas de un negocio de transporte y tomar mejores decisiones con información diaria.",
     canonicalPath: "/blog/como-controlar-ingresos-y-gastos-en-transporte",
     ogImage: "https://www.vrixora.com/blog/control-ingresos-gastos-transporte.jpg",
     sections: [
       {
-        title: "Define un metodo unico de registro diario",
+        title: "Define un método único de registro diario",
         paragraphs: [
           "El control financiero empieza con disciplina. Si cada conductor o responsable anota distinto, no hay forma de comparar resultados.",
-          "Establece campos obligatorios por jornada para que toda la operacion hable el mismo idioma.",
+          "Establece campos obligatorios por jornada para que toda la operación hable el mismo idioma.",
         ],
         bullets: [
           "Fecha y turno.",
           "Total de ingresos cobrados.",
-          "Gastos del dia por categoria.",
+          "Gastos del día por categoría.",
           "Kilometraje recorrido.",
         ],
       },
       {
-        title: "Clasifica gastos en categorias utiles",
+        title: "Clasifica gastos en categorías útiles",
         paragraphs: [
-          "No basta con saber cuanto gastaste; necesitas saber en que. La categorizacion correcta permite encontrar oportunidades de ahorro.",
+          "Además del importe, importa conocer a qué corresponde cada gasto. La categorización correcta permite encontrar oportunidades de ahorro.",
         ],
         bullets: [
-          "Combustible o carga electrica.",
+          "Combustible o carga eléctrica.",
           "Mantenimiento preventivo y correctivo.",
           "Peajes, parqueos o permisos.",
           "Comisiones y gastos administrativos.",
         ],
       },
       {
-        title: "Analiza resultados por periodo corto",
+        title: "Analiza resultados por período corto",
         paragraphs: [
-          "Revisar datos semanalmente acelera mejoras. Un analisis mensual llega tarde cuando hay fugas de gasto o caidas de ingreso.",
+          "Revisar datos semanalmente acelera mejoras. Un análisis mensual llega tarde cuando hay fugas de gasto o caídas de ingreso.",
         ],
         subSections: [
           {
-            title: "Indicadores minimos recomendados",
+            title: "Indicadores mínimos recomendados",
             bullets: [
-              "Ingreso promedio por dia.",
-              "Gasto promedio por dia.",
+              "Ingreso promedio por día.",
+              "Gasto promedio por día.",
               "Margen por jornada.",
-              "Costo por kilometro.",
+              "Costo por kilómetro.",
             ],
           },
           {
             title: "Alertas operativas",
             paragraphs: [
-              "Si el gasto sube y el ingreso no crece al mismo ritmo, necesitas ajustar rutas, horarios o politicas de mantenimiento.",
+              "Si el gasto sube y el ingreso no crece al mismo ritmo, necesitas ajustar rutas, horarios o políticas de mantenimiento.",
             ],
           },
         ],
@@ -245,7 +397,7 @@ export const blogPosts: BlogPost[] = [
       {
         title: "Digitaliza para escalar con control",
         paragraphs: [
-          "Cuando pasas de una libreta a una aplicacion, ganas velocidad para registrar, analizar y decidir. Tambien reduces dependencia de una sola persona para consolidar datos.",
+          "Cuando pasas de una libreta a una aplicación, ganas velocidad para registrar, analizar y decidir. También reduces dependencia de una sola persona para consolidar datos.",
           "Un sistema digital bien implementado te permite crecer sin perder control financiero.",
         ],
         links: [
@@ -257,17 +409,16 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
-export const getBlogPostBySlug = (slug: string) =>
-  blogPosts.find((post) => post.slug === slug);
+export const getBlogPostBySlug = (slug: string) => blogPosts.find((post) => post.slug === slug);
 
 export const getSortedBlogPosts = () =>
   [...blogPosts].sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 
 export const formatBlogDate = (isoDate: string) =>
   new Intl.DateTimeFormat("es-ES", {
+    timeZone: "UTC",
     day: "2-digit",
     month: "long",
     year: "numeric",

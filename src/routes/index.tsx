@@ -83,11 +83,8 @@ export function Index() {
     <div className="vx-home">
       <section className="vx-hero vx-shell" aria-labelledby="hero-title">
         <div className="vx-hero-copy">
-          <span className="vx-eyebrow vx-hero-eyebrow">
-            <span className="vx-dot" /> Implementación · Gestión · Inteligencia artificial
-          </span>
           <h1 id="hero-title">
-            Aplicaciones inteligentes <em>para negocios inteligentes</em>
+            Aplicaciones <em>inteligentes</em> para negocios <em>inteligentes</em>
           </h1>
           <p className="vx-hero-subtitle">
             Agentes de inteligencia artificial para la gestión de tu negocio
