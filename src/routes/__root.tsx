@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import {
   Home,
@@ -183,11 +183,46 @@ const recoverAppStyles = String.raw`(() => {
   window.addEventListener("load", verifyStyles, { once: true });
 })();`;
 
+// The corporate drawer must work before hydration or if a CDN/module request fails.
+// It uses the native modal dialog, normal hrefs and a tiny independent controller.
+const activateCorporateMenu = String.raw`(() => {
+  const dialogId = "vx-mobile-drawer";
+  const opener = () => document.querySelector("[data-vx-menu-open]");
+  const menu = () => document.getElementById(dialogId);
+  const sync = () => opener()?.setAttribute("aria-expanded", menu()?.open ? "true" : "false");
+  function close() {
+    const dialog = menu();
+    if (dialog?.open) dialog.close();
+    sync();
+  }
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const dialog = menu();
+    if (!target || !dialog) return;
+    if (target.closest("[data-vx-menu-open]")) {
+      event.preventDefault();
+      if (!dialog.open) dialog.showModal();
+      sync();
+    } else if (target.closest("[data-vx-menu-close]")) {
+      event.preventDefault();
+      close();
+    } else if (target === dialog || (dialog.contains(target) && target.closest("a[href]"))) {
+      close();
+    }
+  }, true);
+  document.addEventListener("close", (event) => {
+    if (event.target === menu()) sync();
+  }, true);
+  const media = matchMedia("(min-width: 1025px)");
+  media.addEventListener("change", () => { if (media.matches) close(); });
+})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
       <head>
         <script dangerouslySetInnerHTML={{ __html: recoverAppStyles }} />
+        <script dangerouslySetInnerHTML={{ __html: activateCorporateMenu }} />
         <HeadContent />
       </head>
       <body>
@@ -215,17 +250,6 @@ function CorporateBrand() {
 }
 
 function Nav() {
-  const [open, setOpen] = useState(false);
-  const drawer = useRef<HTMLDialogElement>(null);
-  const close = () => drawer.current?.close();
-  useEffect(() => {
-    const media = matchMedia("(min-width: 1025px)");
-    const onResize = () => {
-      if (media.matches) drawer.current?.close();
-    };
-    media.addEventListener("change", onResize);
-    return () => media.removeEventListener("change", onResize);
-  }, []);
   return (
     <header className="vx-header">
       <div className="vx-shell vx-header-inner">
@@ -242,49 +266,43 @@ function Nav() {
           className="vx-menu-toggle"
           type="button"
           aria-label="Abrir menú"
-          aria-expanded={open}
+          aria-expanded="false"
           aria-controls="vx-mobile-drawer"
-          onClick={() => {
-            drawer.current?.showModal();
-            setOpen(true);
-          }}
+          data-vx-menu-open
+          {...{ command: "show-modal", commandfor: "vx-mobile-drawer" }}
         >
           <Menu size={25} aria-hidden="true" />
         </button>
       </div>
-      <dialog
-        ref={drawer}
-        id="vx-mobile-drawer"
-        className="vx-mobile-drawer"
-        aria-label="Menú de Vrixora"
-        onClose={() => setOpen(false)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}
-      >
+      <dialog id="vx-mobile-drawer" className="vx-mobile-drawer" aria-label="Menú de Vrixora">
         <div className="vx-drawer-body">
           <div className="vx-drawer-heading">
             <CorporateBrand />
-            <button type="button" aria-label="Cerrar menú" onClick={close}>
+            <button
+              type="button"
+              aria-label="Cerrar menú"
+              data-vx-menu-close
+              {...{ command: "close", commandfor: "vx-mobile-drawer" }}
+            >
               <X size={24} />
             </button>
           </div>
           <nav id="vx-mobile-nav" aria-label="Navegación móvil">
-            <a href="/" onClick={close}>
+            <a href="/">
               Inicio <ChevronRight size={17} />
             </a>
             {corporateLinks.map((l) => (
-              <a key={l.to} href={l.to} onClick={close}>
+              <a key={l.to} href={l.to}>
                 {l.label}
                 <ChevronRight size={17} />
               </a>
             ))}
-            <Link to="/blog" onClick={close}>
+            <a href="/blog">
               Blog <ChevronRight size={17} />
-            </Link>
-            <Link to="/soporte" onClick={close}>
+            </a>
+            <a href="/soporte">
               Contacto y soporte <ChevronRight size={17} />
-            </Link>
+            </a>
           </nav>
         </div>
       </dialog>
