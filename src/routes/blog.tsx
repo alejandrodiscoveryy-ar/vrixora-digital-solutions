@@ -7,19 +7,18 @@ export const Route = createFileRoute("/blog")({
       {
         name: "description",
         content:
-          "Consejos prácticos para mejorar la gestión, la rentabilidad y la operación en negocios de transporte y servicios.",
+          "Novedades de TukTuk Cliente, TukTuk Conductor y los servicios de inteligencia artificial de Vrixora.",
       },
       { property: "og:title", content: "Blog de Vrixora Solutions" },
       {
         property: "og:description",
-        content:
-          "Artículos de Vrixora sobre control financiero, digitalización de procesos y gestión de negocios.",
+        content: "Conoce nuestros productos y servicios, con guías prácticas para tu negocio.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.vrixora.com/blog" },
       {
         property: "og:image",
-        content: "https://www.vrixora.com/vrixora-logo.png",
+        content: "https://www.vrixora.com/vrixora-social-card-v3.jpg",
       },
     ],
   }),

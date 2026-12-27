@@ -19,14 +19,16 @@ export function ContactButton({
   children = "Habla con Vrixora",
   className = "",
   floating = false,
+  href = VRIXORA_WHATSAPP_URL,
 }: {
   children?: string;
   className?: string;
   floating?: boolean;
+  href?: string;
 }) {
   return (
     <a
-      href={VRIXORA_WHATSAPP_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${children} por WhatsApp`}

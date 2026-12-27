@@ -1,8 +1,14 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { formatBlogDate, getBlogPostBySlug, type BlogPost } from "../../data/blog-posts";
+import { ContactButton } from "../../components/vrixora/contact";
 import {
-  formatBlogDate,
-  getBlogPostBySlug,
-} from "../../data/blog-posts";
+  TUKTUK_CLIENT_URL,
+  TUKTUK_DRIVER_URL,
+  TUKTUK_DRIVER_WEB_URL,
+  TUKTUK_SUPPORT_WHATSAPP_URL,
+  VRIXORA_EMAIL,
+  VRIXORA_EMAIL_URL,
+} from "../../lib/vrixora-contact";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -16,10 +22,10 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) {
       return {
         meta: [
-          { title: "Articulo no encontrado | Blog Vrixora" },
+          { title: "Artículo no encontrado | Blog Vrixora" },
           {
             name: "description",
-            content: "El articulo solicitado no existe o fue movido.",
+            content: "El artículo solicitado no existe o fue movido.",
           },
         ],
       };
@@ -36,6 +42,10 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: canonicalUrl },
         { property: "og:image", content: post.ogImage },
+        { property: "og:image:alt", content: post.coverAlt },
+        { name: "twitter:image", content: post.ogImage },
+        { name: "twitter:title", content: post.seoTitle },
+        { name: "twitter:description", content: post.seoDescription },
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: canonicalUrl }],
@@ -49,9 +59,7 @@ function BlogArticleNotFound() {
   return (
     <div className="mx-auto max-w-3xl px-6 pt-20 pb-24 md:pt-28">
       <h1 className="text-3xl font-bold">Artículo no encontrado</h1>
-      <p className="mt-4 text-muted-foreground">
-        El contenido que buscas no está disponible.
-      </p>
+      <p className="mt-4 text-muted-foreground">El contenido que buscas no está disponible.</p>
       <Link
         to="/blog"
         className="mt-6 inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
@@ -99,34 +107,45 @@ function BlogArticlePage() {
   };
 
   return (
-    <article className="mx-auto max-w-4xl px-6 pt-20 pb-24 md:pt-28">
+    <article
+      className={`vx-blog-article mx-auto max-w-4xl px-6 pt-8 pb-16 md:pt-14 ${post.audience ? `vx-blog-${post.audience}` : ""}`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <Link
-        to="/blog"
-        className="text-sm text-primary hover:underline"
-      >
+      <Link to="/blog" className="text-sm text-primary hover:underline">
         ← Volver al blog
       </Link>
 
       <div className="mt-6">
-        <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+        <span className="vx-blog-badge inline-flex rounded-full px-3 py-1 text-xs font-medium">
           {post.category}
         </span>
         <h1 className="mt-4 text-4xl font-bold leading-tight">{post.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          {formatBlogDate(post.publishedAt)} · {post.readingMinutes} min de lectura · Autor: {post.author}
+          {formatBlogDate(post.publishedAt)} · {post.readingMinutes} min de lectura · Autor:{" "}
+          {post.author}
         </p>
       </div>
 
-      <img
-        src={post.coverImage}
-        alt={post.coverAlt}
-        className="mt-8 h-64 w-full rounded-xl object-cover shadow-[var(--shadow-card)] md:h-80"
-      />
+      <figure className="mt-7">
+        <img
+          src={post.coverImage}
+          alt={post.coverAlt}
+          className={
+            post.audience
+              ? "vx-blog-article-cover"
+              : "mt-8 h-64 w-full rounded-xl object-cover shadow-[var(--shadow-card)] md:h-80"
+          }
+        />
+        {post.coverCaption && (
+          <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+            {post.coverCaption}
+          </figcaption>
+        )}
+      </figure>
 
       <div className="mt-10 space-y-10 text-base leading-relaxed">
         {post.sections.map((section) => (
@@ -184,8 +203,20 @@ function BlogArticlePage() {
         ))}
       </div>
 
-      <div className="mt-12 rounded-xl border border-border p-6">
-        <h2 className="text-xl font-bold">Comparte este articulo</h2>
+      {post.supportingImage && (
+        <figure className="mt-8 mx-auto max-w-sm">
+          <img
+            className="w-full rounded-xl"
+            loading="lazy"
+            src={post.supportingImage.src}
+            alt={post.supportingImage.alt}
+          />
+        </figure>
+      )}
+      <ArticleContact post={post} />
+
+      <div className="mt-10 rounded-xl border border-border p-5">
+        <h2 className="text-xl font-bold">Comparte este artículo</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={whatsappUrl}
@@ -193,7 +224,7 @@ function BlogArticlePage() {
             rel="noreferrer"
             className="rounded-lg border border-border px-4 py-2 text-sm hover:bg-accent hover:text-accent-foreground"
           >
-            WhatsApp
+            Compartir en WhatsApp
           </a>
           <a
             href={facebookUrl}
@@ -213,29 +244,54 @@ function BlogArticlePage() {
           </a>
         </div>
       </div>
-
-      <div className="mt-10 glass rounded-xl p-6 shadow-[var(--shadow-card)]">
-        <h2 className="text-2xl font-bold">Lleva esta claridad a tu operacion diaria</h2>
-        <p className="mt-3 text-muted-foreground">
-          En Vrixora Solutions construimos herramientas practicas para que negocios reales
-          tomen decisiones con datos reales. Si quieres control operativo y financiero,
-          te ayudamos a implementarlo.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a
-            href="/servicios"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            Ver servicios
-          </a>
-          <a
-            href="/tuktuk"
-            className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-          >
-            Conocer TukTuk Control
-          </a>
-        </div>
-      </div>
     </article>
+  );
+}
+
+function ArticleContact({ post }: { post: BlogPost }) {
+  if (post.audience === "cliente" || post.audience === "conductor") {
+    const isClient = post.audience === "cliente";
+    return (
+      <section
+        className="vx-blog-contact mt-10"
+        aria-label={isClient ? "TukTuk Cliente" : "TukTuk Conductor"}
+      >
+        <span className="vx-blog-badge">{post.category}</span>
+        <h2 className="mt-3 text-2xl font-bold">
+          {isClient ? "Solicita tu viaje" : "Únete a TukTuk Conductor"}
+        </h2>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a className="vx-blog-primary" href={isClient ? TUKTUK_CLIENT_URL : TUKTUK_DRIVER_URL}>
+            {isClient ? "Abrir TukTuk Cliente" : "Descargar TukTuk Conductor"}
+          </a>
+          {!isClient && (
+            <a className="vx-blog-secondary" href={TUKTUK_DRIVER_WEB_URL}>
+              Abrir WebApp
+            </a>
+          )}
+          <ContactButton className="vx-blog-whatsapp" href={TUKTUK_SUPPORT_WHATSAPP_URL}>
+            WhatsApp TukTuk
+          </ContactButton>
+        </div>
+      </section>
+    );
+  }
+  return (
+    <section className="vx-blog-contact mt-10" aria-label="Contacto de Vrixora">
+      <span className="vx-blog-badge">Vrixora Solutions</span>
+      <h2 className="mt-3 text-2xl font-bold">Hablemos de tu negocio</h2>
+      <p className="mt-2 text-muted-foreground">
+        Conoce los módulos de Vrixora y solicita un diagnóstico sin compromiso.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <a className="vx-blog-primary" href="/servicios">
+          Ver servicios de Vrixora
+        </a>
+        <ContactButton className="vx-blog-whatsapp">WhatsApp Vrixora</ContactButton>
+        <a className="vx-blog-secondary" href={VRIXORA_EMAIL_URL}>
+          {VRIXORA_EMAIL}
+        </a>
+      </div>
+    </section>
   );
 }
