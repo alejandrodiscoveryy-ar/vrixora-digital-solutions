@@ -1,3 +1,4 @@
+import { VRIXORA_SOCIAL_META } from "../lib/vrixora-social";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
+      ...VRIXORA_SOCIAL_META,
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
