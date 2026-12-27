@@ -42,6 +42,9 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: canonicalUrl },
         { property: "og:image", content: post.ogImage },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:alt", content: post.coverAlt },
         { name: "twitter:image", content: post.ogImage },
         { name: "twitter:title", content: post.seoTitle },
@@ -134,11 +137,9 @@ function BlogArticlePage() {
         <img
           src={post.coverImage}
           alt={post.coverAlt}
-          className={
-            post.audience
-              ? "vx-blog-article-cover"
-              : "mt-8 h-64 w-full rounded-xl object-cover shadow-[var(--shadow-card)] md:h-80"
-          }
+          className="vx-blog-article-cover"
+          width={1200}
+          height={630}
         />
         {post.coverCaption && (
           <figcaption className="mt-2 text-center text-xs text-muted-foreground">
@@ -203,15 +204,19 @@ function BlogArticlePage() {
         ))}
       </div>
 
-      {post.supportingImage && (
-        <figure className="mt-8 mx-auto max-w-sm">
-          <img
-            className="w-full rounded-xl"
-            loading="lazy"
-            src={post.supportingImage.src}
-            alt={post.supportingImage.alt}
-          />
-        </figure>
+      {!!post.supportingImages?.length && (
+        <div className="mt-8 flex flex-wrap items-start justify-center gap-4">
+          {post.supportingImages.map((art) => (
+            <figure key={art.src} className="w-full max-w-xs">
+              <img className="w-full rounded-xl" loading="lazy" src={art.src} alt={art.alt} />
+              {art.caption && (
+                <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+                  {art.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
       )}
       <ArticleContact post={post} />
 

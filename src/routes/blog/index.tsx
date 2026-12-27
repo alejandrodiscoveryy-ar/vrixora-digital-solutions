@@ -58,7 +58,9 @@ function BlogIndexPage() {
             <img
               src={post.coverImage}
               alt={post.coverAlt}
-              className={post.audience ? "vx-blog-cover vx-blog-cover-new" : "vx-blog-cover"}
+              className="vx-blog-cover"
+              width={1200}
+              height={630}
               loading="lazy"
             />
             <div className="flex flex-1 flex-col p-5">
