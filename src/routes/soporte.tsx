@@ -1,3 +1,4 @@
+import { VRIXORA_SOCIAL_META } from "../lib/vrixora-social";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ContactButton } from "../components/vrixora/contact";
@@ -11,6 +12,7 @@ import {
 export const Route = createFileRoute("/soporte")({
   head: () => ({
     meta: [
+      ...VRIXORA_SOCIAL_META,
       { title: "Contacto y soporte | Vrixora" },
       {
         name: "description",

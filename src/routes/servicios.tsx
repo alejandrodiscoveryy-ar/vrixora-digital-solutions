@@ -1,9 +1,11 @@
+import { VRIXORA_SOCIAL_META } from "../lib/vrixora-social";
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactButton } from "../components/vrixora/contact";
 import { ModuleGrid } from "../components/vrixora/sections";
 export const Route = createFileRoute("/servicios")({
   head: () => ({
     meta: [
+      ...VRIXORA_SOCIAL_META,
       { title: "Servicios por módulos | Vrixora" },
       {
         name: "description",
