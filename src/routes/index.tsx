@@ -1,3 +1,4 @@
+import { BrandSlogan } from "../components/vrixora/brand-slogan";
 import {
   VRIXORA_SOCIAL_META,
   VRIXORA_SHARE_TITLE,
@@ -84,7 +85,7 @@ export function Index() {
       <section className="vx-hero vx-shell" aria-labelledby="hero-title">
         <div className="vx-hero-copy">
           <h1 id="hero-title">
-            Aplicaciones <em>inteligentes</em> para negocios <em>inteligentes</em>
+            <BrandSlogan />
           </h1>
           <p className="vx-hero-subtitle">
             Agentes de inteligencia artificial para la gestión de tu negocio
