@@ -1,3 +1,5 @@
+import { BrandSlogan } from "../../components/vrixora/brand-slogan";
+import { VRIXORA_SHARE_TITLE } from "../../lib/vrixora-social";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { formatBlogDate, getBlogPostBySlug, type BlogPost } from "../../data/blog-posts";
 import { ContactButton } from "../../components/vrixora/contact";
@@ -151,7 +153,9 @@ function BlogArticlePage() {
       <div className="mt-10 space-y-10 text-base leading-relaxed">
         {post.sections.map((section) => (
           <section key={section.title}>
-            <h2 className="text-2xl font-bold">{section.title}</h2>
+            <h2 className="text-2xl font-bold">
+              {section.title === VRIXORA_SHARE_TITLE ? <BrandSlogan /> : section.title}
+            </h2>
 
             {section.paragraphs?.map((paragraph) => (
               <p key={paragraph} className="mt-3 text-muted-foreground">

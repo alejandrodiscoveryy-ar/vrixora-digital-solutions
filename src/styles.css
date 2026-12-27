@@ -120,6 +120,13 @@
 }
 
 /* Corporate site: a restrained, responsive, editorial visual system. */
+.vx-brand-slogan {
+  color: #fff;
+}
+.vx-brand-slogan > em {
+  color: var(--vx-cyan);
+  font-style: normal;
+}
 :root {
   --vx-ink: #e8f1f5;
   --vx-soft: #9eafb9;

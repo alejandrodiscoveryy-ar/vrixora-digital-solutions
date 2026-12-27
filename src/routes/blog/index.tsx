@@ -41,9 +41,6 @@ function BlogIndexPage() {
     <div className="vx-blog-index mx-auto max-w-6xl px-6 pt-4 pb-16 md:pt-7">
       <div className="max-w-3xl">
         <h1 className="text-4xl font-bold md:text-5xl">Blog</h1>
-        <p className="mt-2 text-base text-muted-foreground md:text-lg">
-          TukTuk Cliente, TukTuk Conductor y Vrixora: novedades, servicios y guías prácticas.
-        </p>
       </div>
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
