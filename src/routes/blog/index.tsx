@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { formatBlogDate, getSortedBlogPosts } from "../../data/blog-posts";
 
@@ -61,18 +61,21 @@ function BlogIndexPage() {
               <span className="vx-blog-badge inline-flex w-fit rounded-full px-3 py-1 text-xs font-medium">
                 {post.category}
               </span>
-              <h2 className="mt-3 text-xl font-semibold leading-snug">{post.title}</h2>
+              <h2 className="mt-3 text-xl font-semibold leading-snug">
+                <a href={`/blog/${post.slug}`} className="hover:underline focus-visible:underline">
+                  {post.title}
+                </a>
+              </h2>
               <p className="mt-3 flex-1 text-sm text-muted-foreground">{post.summary}</p>
               <p className="mt-4 text-xs text-muted-foreground">
                 {formatBlogDate(post.publishedAt)} · {post.readingMinutes} min de lectura
               </p>
-              <Link
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
+              <a
+                href={`/blog/${post.slug}`}
                 className="vx-blog-read mt-4 inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
               >
                 Leer artículo →
-              </Link>
+              </a>
             </div>
           </article>
         ))}
