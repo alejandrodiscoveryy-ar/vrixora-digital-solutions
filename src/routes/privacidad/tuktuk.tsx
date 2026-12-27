@@ -26,10 +26,10 @@ const sections = [
     items: [
       "Identificación y contacto: nombre, correo electrónico, teléfono o WhatsApp, identificador de cuenta, fotografía de perfil cuando se aporte y fecha de registro.",
       "Datos profesionales y del vehículo: información del conductor, documentación aportada, tipo de vehículo, matrícula y otros datos necesarios para revisar su habilitación y presentar su ficha.",
-      "Datos de Control: ingresos, gastos, kilometraje, mantenimiento, batería, notas y registros operativos que el usuario incorpore.",
+      "Datos de Control y billetera: ingresos, gastos, kilometraje, mantenimiento, batería, notas y registros operativos que el usuario incorpore; recargas, referencias y comprobantes de pago, comisiones e historial de transacciones, cuando correspondan.",
       "Datos de viajes: disponibilidad, solicitudes recibidas o aceptadas, itinerarios, estados, cancelaciones, incidencias, valoraciones y datos necesarios para coordinar una carrera.",
-      "Ubicación: coordenadas GPS y marcas de tiempo, cuando el usuario autoriza la ubicación y activa funciones de trabajo o seguimiento; también se pueden tratar las ubicaciones de origen y destino de las carreras.",
-      "Datos técnicos: identificadores de sesión, dispositivo o notificaciones, registros técnicos de acceso, errores y datos necesarios para proteger y mantener el servicio.",
+      "Ubicación: aproximada o precisa (coordenadas GPS y marcas de tiempo), según el permiso concedido y la función utilizada; también se pueden tratar las ubicaciones de origen y destino de las carreras.",
+      "Datos técnicos: identificadores de sesión, dispositivo o notificaciones, registros técnicos de acceso, errores, diagnósticos e interacciones con la aplicación necesarios para prestar, proteger y mantener el servicio.",
     ],
   },
   {
@@ -45,7 +45,7 @@ const sections = [
       "Crear y proteger cuentas, autenticar usuarios y mantener sesiones.",
       "Administrar perfiles, documentación, vehículos, disponibilidad y acceso a la plataforma.",
       "Asignar y gestionar solicitudes de transporte, comunicar las partes, dar seguimiento a la carrera y atender reclamaciones.",
-      "Ofrecer las herramientas de Control, sincronización y recuperación de registros.",
+      "Ofrecer las herramientas de Control, sincronización y recuperación de registros, y gestionar recargas, saldo, comisiones y transacciones.",
       "Enviar avisos operativos y de seguridad cuando las notificaciones estén habilitadas.",
       "Prevenir fraude, investigar incidencias, mantener trazabilidad y cumplir obligaciones aplicables.",
     ],
@@ -54,7 +54,8 @@ const sections = [
     title: "5. Proveedores y destinatarios",
     paragraphs: [
       "Para prestar estas funciones pueden intervenir Supabase (cuentas, base de datos y servicios), Google y Firebase (autenticación, integridad y mensajería), Mapbox u otros servicios cartográficos configurados (mapas y rutas), así como los canales externos que el usuario decida abrir, como WhatsApp. Cada proveedor tratará los datos que sean necesarios para la función solicitada, conforme a sus propias condiciones.",
-      "Los datos pertinentes de una carrera pueden ser accesibles al cliente, al conductor asignado y al personal autorizado de administración y soporte, según su función y permisos. Vrixora no declara la venta de datos personales como parte del servicio.",
+      "En la aplicación Android, el proveedor cartográfico Mapbox puede recibir datos de ubicación aproximada o precisa, identificadores técnicos, interacciones con el mapa y diagnósticos para prestar sus servicios, mejorar los mapas y evaluar su funcionamiento. Mapbox informa sobre estos tratamientos en su política de privacidad (https://www.mapbox.com/legal/privacy). La aplicación permite gestionar la telemetría de Mapbox desde la información de atribución del mapa; desactivarla no equivale a retirar el permiso de GPS operativo de TUKTUK.",
+      "Los datos pertinentes de una carrera pueden ser accesibles al cliente, al conductor asignado y al personal autorizado de administración y soporte, según su función y permisos. Vrixora no vende datos personales ni utiliza la ubicación operativa para publicidad personalizada.",
     ],
   },
   {
@@ -90,7 +91,7 @@ function ConductorPrivacyPage() {
     <main className="mx-auto max-w-3xl px-6 pt-20 pb-24">
       <Link to="/privacidad" className="text-sm text-primary hover:underline">← Volver a políticas</Link>
       <h1 className="mt-6 text-4xl font-bold">Política de privacidad — TUKTUK Control y Conductor</h1>
-      <p className="mt-4 text-sm text-muted-foreground">Última actualización: 2 de noviembre de 2026</p>
+      <p className="mt-4 text-sm text-muted-foreground">Última actualización: 27 de diciembre de 2026</p>
       <p className="mt-6 text-muted-foreground">Este documento actualiza la política existente sin cambiar su dirección web.</p>
       <div className="mt-10 space-y-9 text-base leading-relaxed">
         {sections.map(({ title, paragraphs, items }) => (
