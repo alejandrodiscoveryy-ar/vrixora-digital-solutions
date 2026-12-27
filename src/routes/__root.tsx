@@ -8,8 +8,17 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import {
+  Home,
+  Layers3,
+  BriefcaseBusiness,
+  MessageCircle,
+  Menu,
+  X,
+  ChevronRight,
+} from "lucide-react";
 import { ContactButton } from "../components/vrixora/contact";
 import {
   TUKTUK_CLIENT_URL,
@@ -141,69 +150,131 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const corporateLinks = [
+  { to: "/#que-hacemos", label: "Qué hacemos" },
+  { to: "/#servicios", label: "Servicios" },
+  { to: "/#como-trabajamos", label: "Cómo trabajamos" },
+  { to: "/#casos", label: "Casos" },
+  { to: "/#contacto", label: "Contacto" },
+];
+
+function CorporateBrand() {
+  return (
+    <Link to="/" className="vx-brand" aria-label="Vrixora Solutions, inicio">
+      <img src="/vrixora-logo-completo.svg" alt="Vrixora Solutions" width={4620} height={1340} />
+    </Link>
+  );
+}
+
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [
-    { to: "/#que-hacemos", label: "Qué hacemos" },
-    { to: "/#servicios", label: "Servicios" },
-    { to: "/#como-trabajamos", label: "Cómo trabajamos" },
-    { to: "/#casos", label: "Casos" },
-    { to: "/#contacto", label: "Contacto" },
-  ];
+  const drawer = useRef<HTMLDialogElement>(null);
+  const close = () => drawer.current?.close();
+  useEffect(() => {
+    const media = matchMedia("(min-width: 1025px)");
+    const onResize = () => {
+      if (media.matches) drawer.current?.close();
+    };
+    media.addEventListener("change", onResize);
+    return () => media.removeEventListener("change", onResize);
+  }, []);
   return (
     <header className="vx-header">
       <div className="vx-shell vx-header-inner">
-        <Link to="/" className="vx-brand" aria-label="Vrixora, inicio">
-          <img src="/vrixora-symbol.png" alt="" width={231} height={184} />
-          <span>
-            Vrixora<small>Solutions</small>
-          </span>
-        </Link>
+        <CorporateBrand />
         <nav className="vx-nav" aria-label="Navegación principal">
-          {links.map((l) => (
+          {corporateLinks.map((l) => (
             <a key={l.to} href={l.to}>
               {l.label}
             </a>
           ))}
         </nav>
-        <div className="vx-header-contact">
-          <ContactButton>Habla con Vrixora</ContactButton>
-        </div>
         <button
           className="vx-menu-toggle"
           type="button"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-label="Abrir menú"
           aria-expanded={open}
-          aria-controls="vx-mobile-nav"
-          onClick={() => setOpen(!open)}
+          aria-controls="vx-mobile-drawer"
+          onClick={() => {
+            drawer.current?.showModal();
+            setOpen(true);
+          }}
         >
-          {open ? (
-            <span>×</span>
-          ) : (
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
+          <Menu size={25} aria-hidden="true" />
         </button>
       </div>
-      {open && (
-        <nav id="vx-mobile-nav" className="vx-mobile-nav vx-shell" aria-label="Navegación móvil">
-          {links.map((l) => (
-            <a key={l.to} href={l.to} onClick={() => setOpen(false)}>
-              {l.label}
+      <dialog
+        ref={drawer}
+        id="vx-mobile-drawer"
+        className="vx-mobile-drawer"
+        aria-label="Menú de Vrixora"
+        onClose={() => setOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+      >
+        <div className="vx-drawer-body">
+          <div className="vx-drawer-heading">
+            <CorporateBrand />
+            <button type="button" aria-label="Cerrar menú" onClick={close}>
+              <X size={24} />
+            </button>
+          </div>
+          <nav id="vx-mobile-nav" aria-label="Navegación móvil">
+            <a href="/" onClick={close}>
+              Inicio <ChevronRight size={17} />
             </a>
-          ))}
-          <ContactButton>Habla con Vrixora</ContactButton>
-        </nav>
-      )}
+            {corporateLinks.map((l) => (
+              <a key={l.to} href={l.to} onClick={close}>
+                {l.label}
+                <ChevronRight size={17} />
+              </a>
+            ))}
+            <Link to="/blog" onClick={close}>
+              Blog <ChevronRight size={17} />
+            </Link>
+            <Link to="/soporte" onClick={close}>
+              Contacto y soporte <ChevronRight size={17} />
+            </Link>
+          </nav>
+        </div>
+      </dialog>
     </header>
+  );
+}
+
+const tabs = [
+  { label: "Inicio", to: "/", hash: "", icon: Home },
+  { label: "Servicios", to: "/#servicios", hash: "servicios", icon: Layers3 },
+  { label: "Casos", to: "/#casos", hash: "casos", icon: BriefcaseBusiness },
+  { label: "Contacto", to: "/#contacto", hash: "contacto", icon: MessageCircle },
+] as const;
+
+function MobileBottomNav() {
+  const location = useLocation();
+  const hash = location.hash.replace(/^#/, "");
+  const current =
+    location.pathname === "/"
+      ? hash || ""
+      : location.pathname === "/servicios"
+        ? "servicios"
+        : location.pathname === "/soluciones"
+          ? "casos"
+          : location.pathname === "/soporte"
+            ? "contacto"
+            : undefined;
+  return (
+    <nav className="vx-bottom-nav" aria-label="Navegación rápida móvil">
+      <div className="vx-bottom-tabs">
+        {tabs.map(({ label, to, hash: target, icon: Icon }) => (
+          <a key={label} href={to} aria-current={current === target ? "location" : undefined}>
+            <Icon size={22} aria-hidden="true" strokeWidth={1.8} />
+            <span>{label}</span>
+          </a>
+        ))}
+      </div>
+      <div className="vx-bottom-wa-space" aria-hidden="true" />
+    </nav>
   );
 }
 
@@ -212,12 +283,7 @@ function Footer() {
     <footer className="vx-footer">
       <div className="vx-shell vx-footer-grid">
         <div>
-          <Link to="/" className="vx-brand">
-            <img src="/vrixora-symbol.png" alt="" width={231} height={184} />
-            <span>
-              Vrixora<small>Solutions</small>
-            </span>
-          </Link>
+          <CorporateBrand />
           <p>Implementación y gestión para negocios.</p>
           <a href={VRIXORA_EMAIL_URL}>{VRIXORA_EMAIL}</a>
         </div>
@@ -231,19 +297,17 @@ function Footer() {
         <div>
           <h2>TukTuk</h2>
           <a href={TUKTUK_CLIENT_URL}>Cliente</a>
-          <a href={TUKTUK_DRIVER_URL}>Conductor</a>
+          <a href={TUKTUK_DRIVER_URL}>Descargar app conductor</a>
           <Link to="/tuktuk">TukTuk Control</Link>
         </div>
         <div>
           <h2>Información</h2>
           <Link to="/privacidad">Privacidad</Link>
           <Link to="/terminos">Términos y condiciones</Link>
-          <a href="https://admin.vrixora.com">Área admin</a>
-          <Link to="/admin">Admin</Link>
         </div>
       </div>
       <div className="vx-shell vx-footer-bottom">
-        © {new Date().getFullYear()} Vrixora Solutions.
+        {`© ${new Date().getFullYear()} Vrixora Solutions.`}
       </div>
     </footer>
   );
@@ -400,14 +464,27 @@ function RootComponent() {
     pathname.startsWith("/blog/");
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col">
-        {showCorporateContact ? <Nav /> : <LegacyNav />}
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        {showCorporateContact ? <Footer /> : <LegacyFooter />}
-        {showCorporateContact && <ContactButton floating>Habla con Vrixora</ContactButton>}
-      </div>
+      {showCorporateContact ? (
+        <div className="vx-corporate-frame">
+          <Nav />
+          <div className="vx-corporate-scroll">
+            <main className="flex-1">
+              <Outlet />
+            </main>
+            <Footer />
+          </div>
+          <MobileBottomNav />
+          <ContactButton floating>Habla con Vrixora</ContactButton>
+        </div>
+      ) : (
+        <div className="flex min-h-screen flex-col">
+          <LegacyNav />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <LegacyFooter />
+        </div>
+      )}
     </QueryClientProvider>
   );
 }

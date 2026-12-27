@@ -90,47 +90,91 @@ function Index() {
             repetitivo deja de depender de ti.
           </p>
           <div className="vx-hero-actions">
-            <ContactButton>Pide tu diagnóstico</ContactButton>
+            <div className="vx-hero-primary">
+              <ContactButton>Pide tu diagnóstico</ContactButton>
+              <span className="vx-no-commitment">
+                <Check size={16} aria-hidden="true" /> Primer contacto sin compromiso
+              </span>
+            </div>
             <a href="#servicios" className="vx-text-link">
               Conoce los servicios <ArrowRight size={18} />
             </a>
           </div>
-          <p className="vx-caption">
-            <Check size={16} /> Primer contacto sin compromiso.
-          </p>
         </div>
         <div
           className="vx-hero-visual"
           aria-label="Los cinco módulos conectados con Vrixora"
           role="img"
         >
-          <div className="vx-orbit vx-orbit-a" />
-          <div className="vx-orbit vx-orbit-b" />
-          <div className="vx-orbit vx-orbit-c" />
-          <div className="vx-visual-center">
-            <img src="/vrixora-symbol.png" alt="" width="231" height="184" />
-            <span>Vrixora</span>
-            <small>Tu negocio bajo control</small>
+          <div className="vx-diagram-head">
+            <span>ECOSISTEMA Vrixora</span>
+            <span>
+              <i /> CONECTADO
+            </span>
           </div>
-          <div className="vx-node vx-node-a">
-            <Headphones size={20} />
-            <span>Atención</span>
-          </div>
-          <div className="vx-node vx-node-b">
-            <MessagesSquare size={20} />
-            <span>Ventas</span>
-          </div>
-          <div className="vx-node vx-node-c">
-            <BarChart3 size={20} />
-            <span>Reportes</span>
-          </div>
-          <div className="vx-node vx-node-d">
-            <PackageCheck size={20} />
-            <span>Operación</span>
-          </div>
-          <div className="vx-node vx-node-e">
-            <PanelsTopLeft size={20} />
-            <span>Contenido</span>
+          <div className="vx-diagram">
+            <svg
+              className="vx-links-graphic"
+              viewBox="0 0 500 340"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="vx-link-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop stopColor="#00e9f0" />
+                  <stop offset="1" stopColor="#5eead4" stopOpacity=".2" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="250"
+                cy="183"
+                r="112"
+                fill="none"
+                stroke="#00e9f0"
+                strokeOpacity=".15"
+                strokeDasharray="3 8"
+              />
+              <circle cx="250" cy="183" r="142" fill="none" stroke="#00e9f0" strokeOpacity=".08" />
+              <g
+                fill="none"
+                stroke="url(#vx-link-gradient)"
+                strokeWidth="1.7"
+                vectorEffect="non-scaling-stroke"
+              >
+                <path d="M250 183 V42" />
+                <path d="M250 183 H168 Q148 183 148 145 V115 H65" />
+                <path d="M250 183 H332 Q352 183 352 145 V115 H435" />
+                <path d="M250 183 H168 Q148 183 148 221 V265 H65" />
+                <path d="M250 183 H332 Q352 183 352 221 V265 H435" />
+              </g>
+              <g fill="#00e9f0" opacity=".8">
+                <circle cx="250" cy="91" r="3" />
+                <circle cx="148" cy="115" r="3" />
+                <circle cx="352" cy="115" r="3" />
+                <circle cx="148" cy="265" r="3" />
+                <circle cx="352" cy="265" r="3" />
+              </g>
+            </svg>
+            <div className="vx-visual-center">
+              <img src="/vrixora-v.svg" alt="" width="3636" height="2932" />
+              <small>
+                Tu negocio
+                <br />
+                bajo control
+              </small>
+            </div>
+            {[
+              { cls: "a", Label: "Atención", Icon: Headphones },
+              { cls: "b", Label: "Ventas", Icon: MessagesSquare },
+              { cls: "c", Label: "Reportes", Icon: BarChart3 },
+              { cls: "d", Label: "Operación", Icon: PackageCheck },
+              { cls: "e", Label: "Contenido", Icon: PanelsTopLeft },
+            ].map(({ cls, Label, Icon }) => (
+              <div className={`vx-node vx-node-${cls}`} key={Label}>
+                <Icon size={22} strokeWidth={1.6} />
+                <span>{Label}</span>
+              </div>
+            ))}
           </div>
           <div className="vx-visual-footer">
             <span className="vx-dot" /> Gestión a medida <span>Control humano</span>
@@ -172,9 +216,6 @@ function Index() {
           <p>Empezamos por lo que más duele y crecemos solo si conviene.</p>
         </div>
         <ModuleGrid />
-        <div className="vx-section-cta">
-          <ContactButton>Pide tu diagnóstico</ContactButton>
-        </div>
       </section>
       <section id="como-trabajamos" className="vx-section vx-process">
         <div className="vx-shell">
@@ -233,7 +274,6 @@ function Index() {
               diagnóstico.
             </p>
             <p>Sin paquetes cerrados. Sin compromiso en el primer contacto.</p>
-            <ContactButton>Pide tu diagnóstico</ContactButton>
           </div>
         </div>
       </section>
@@ -273,7 +313,6 @@ function Index() {
           <h2>
             Antes de <em>empezar.</em>
           </h2>
-          <ContactButton>Pide tu diagnóstico</ContactButton>
         </div>
         <div>
           {questions.map(({ q, a }) => (
