@@ -1,78 +1,36 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-
+import { createFileRoute } from "@tanstack/react-router";
+import { ContactButton } from "../components/vrixora/contact";
+import { ModuleGrid } from "../components/vrixora/sections";
 export const Route = createFileRoute("/servicios")({
   head: () => ({
     meta: [
-      { title: "Servicios — Vrixora" },
-      { name: "description", content: "Servicios de Vrixora: desarrollo de aplicaciones, automatización, soluciones para MIPYMES y consultoría tecnológica." },
-      { property: "og:title", content: "Servicios — Vrixora" },
-      { property: "og:description", content: "Desarrollo, automatización, soluciones para MIPYMES y consultoría tecnológica." },
-      { property: "og:url", content: "/servicios" },
+      { title: "Servicios por módulos | Vrixora" },
+      {
+        name: "description",
+        content:
+          "Atención al cliente, ventas, contenido, operación y reportes. Elige solo los módulos de gestión que necesitas.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/servicios" }],
+    links: [{ rel: "canonical", href: "https://www.vrixora.com/servicios" }],
   }),
   component: ServiciosPage,
 });
-
-const services = [
-  {
-    t: "Desarrollo de aplicaciones",
-    d: "Aplicaciones web y móviles a medida, con foco en usabilidad, rendimiento y mantenimiento a largo plazo.",
-  },
-  {
-    t: "Automatización",
-    d: "Automatizamos procesos operativos, integraciones entre sistemas y flujos repetitivos para ganar tiempo.",
-  },
-  {
-    t: "Soluciones para MIPYMES",
-    d: "Herramientas accesibles pensadas para micro, pequeñas y medianas empresas: rápidas de adoptar y fáciles de usar.",
-  },
-  {
-    t: "Consultoría tecnológica",
-    d: "Detectamos oportunidades de mejora en tu operación e integramos herramientas modernas donde realmente aportan valor.",
-  },
-];
-
 function ServiciosPage() {
   return (
-    <div>
-      <section className="mx-auto max-w-6xl px-6 pt-20 pb-10 md:pt-28">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/50 px-3 py-1 text-xs text-muted-foreground">
-            Servicios profesionales
-          </span>
-          <h1 className="mt-6 text-4xl font-bold md:text-5xl">
-            Construimos <span className="text-gradient">software a medida</span> para tu operación.
-          </h1>
-          <p className="mt-6 text-lg text-muted-foreground">
-            Acompañamos a empresas y equipos en el diseño, desarrollo e integración de
-            soluciones digitales pensadas para su contexto y escala.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {services.map((s) => (
-            <div key={s.t} className="glass rounded-xl p-6 shadow-[var(--shadow-card)]">
-              <div className="mb-3 h-9 w-9 rounded-md bg-[image:var(--gradient-brand)]" />
-              <h3 className="text-lg font-semibold">{s.t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border p-6">
+    <div className="vx-home vx-section">
+      <section className="vx-shell">
+        <div className="vx-section-heading">
           <div>
-            <h3 className="text-lg font-semibold">¿Tienes un proyecto en mente?</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Escríbenos y conversemos cómo podemos ayudarte.</p>
+            <span className="vx-eyebrow">Servicios por módulos</span>
+            <h1>
+              Elige solo los módulos <em>que necesitas.</em>
+            </h1>
           </div>
-          <Link
-            to="/soporte"
-            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            Contactar a Vrixora →
-          </Link>
+          <p>Empezamos por lo que más duele y crecemos solo si conviene.</p>
+        </div>
+        <ModuleGrid />
+        <div className="vx-section-cta">
+          <ContactButton>Pide tu diagnóstico</ContactButton>
         </div>
       </section>
     </div>
