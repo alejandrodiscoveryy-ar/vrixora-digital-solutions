@@ -110,12 +110,17 @@ export function CasesGrid() {
         </div>
         <div className="vx-case-content">
           <span className="vx-eyebrow">Proyecto propio</span>
-          <h3>TukTuk</h3>
+          <h3>
+            <a href="/tuktuk">TukTuk</a>
+          </h3>
           <p>
             Atención a clientes y conductores, operación diaria, contenido y reportes. Lo que
             ofrecemos a otros es lo que ya probamos en casa, todos los días.
           </p>
           <div className="vx-case-links">
+            <a href="/tuktuk">
+              Ver TukTuk <ArrowUpRight size={15} />
+            </a>
             <a href={TUKTUK_CLIENT_URL}>
               Acceso Cliente <ArrowUpRight size={15} />
             </a>
