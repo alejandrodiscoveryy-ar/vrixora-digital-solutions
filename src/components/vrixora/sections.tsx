@@ -94,7 +94,7 @@ export function CasesGrid() {
           </span>
         </div>
         <div className="vx-case-content">
-          <h3>Implementación en mipymes y pymes</h3>
+          <h3>Implementación en pymes y mipymes</h3>
         </div>
       </article>
     </div>
