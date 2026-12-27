@@ -1,200 +1,289 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
-  Wallet,
-  TrendingDown,
-  Gauge,
-  BatteryCharging,
-  Wrench,
+  ArrowRight,
   BarChart3,
-  BadgeCheck,
+  Check,
+  ChevronDown,
+  Headphones,
+  Mail,
+  MessagesSquare,
+  PackageCheck,
+  PanelsTopLeft,
 } from "lucide-react";
+import { ModuleGrid, CasesGrid } from "../components/vrixora/sections";
+import { ContactButton } from "../components/vrixora/contact";
+import { NO_COMMITMENT, VRIXORA_EMAIL, VRIXORA_EMAIL_URL } from "../lib/vrixora-contact";
 
+const title = "Vrixora | Implementación y gestión para negocios";
+const description =
+  "Vrixora implementa y gestiona agentes para atender clientes, dar seguimiento a ventas, ordenar la operación, preparar contenido y entregar reportes. Soluciones a medida para empresas y mipymes.";
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Vrixora Solutions | TukTuk Control" },
-      {
-        name: "description",
-        content:
-          "Vrixora Solutions desarrolla aplicaciones inteligentes para negocios. TukTuk Control ayuda a propietarios y conductores de triciclos eléctricos a gestionar ingresos, gastos, kilometraje, batería, mantenimientos, licencias y estadísticas.",
-      },
-      { property: "og:title", content: "Vrixora Solutions | TukTuk Control" },
-      {
-        property: "og:description",
-        content:
-          "TukTuk Control es la aplicación de Vrixora Solutions para gestionar triciclos eléctricos, ingresos, gastos, kilometraje, batería y mantenimiento.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: "https://www.vrixora.com/" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
+    links: [{ rel: "canonical", href: "https://www.vrixora.com/" }],
   }),
 });
 
-const aboutCards = [
+const steps = [
   {
-    t: "Misión",
-    d: "Desarrollar aplicaciones y soluciones digitales con inteligencia artificial que ayuden a los negocios a organizar sus procesos, reducir tareas manuales y avanzar en su transformación digital.",
+    title: "Diagnóstico",
+    detail:
+      "Nos reunimos contigo, en persona o por llamada. Entendemos cómo trabajas, qué necesitas, qué te quita tiempo, dónde se pierde dinero y hasta dónde podemos llegar.",
   },
   {
-    t: "Visión",
-    d: "Convertir a VRIXORA Solutions en una empresa cubana de referencia en el desarrollo de aplicaciones y soluciones con inteligencia artificial para mipymes.",
+    title: "Paquete a medida",
+    detail:
+      "Propuesta por módulos, pensada para tu negocio, no una plantilla igual para todos. Contrata solo lo que necesitas.",
   },
   {
-    t: "Objetivo",
-    d: "Crear aplicaciones, automatizaciones y herramientas digitales funcionales, escalables y fáciles de utilizar, adaptadas a las necesidades reales de cada negocio.",
+    title: "Prueba supervisada",
+    detail:
+      "Dejamos la solución funcionando en prueba. La revisamos contigo, ajustamos lo necesario y comprobamos que responda como tu negocio necesita.",
+  },
+  {
+    title: "Gestión y soporte mensual",
+    detail: "Nos quedamos gestionando y dando soporte mes a mes.",
   },
 ];
-
-const tuktukFeatures = [
-  { icon: Wallet, label: "Registro de ingresos" },
-  { icon: TrendingDown, label: "Control de gastos" },
-  { icon: Gauge, label: "Seguimiento de kilometraje" },
-  { icon: BatteryCharging, label: "Control del voltaje de la batería" },
-  { icon: Wrench, label: "Gestión de mantenimientos" },
-  { icon: BarChart3, label: "Consulta de estadísticas" },
-  { icon: BadgeCheck, label: "Gestión de licencias" },
+const questions = [
+  {
+    q: "¿Necesito saber de tecnología?",
+    a: "No. Si sabes explicar cómo funciona tu negocio, nosotros nos encargamos de la parte técnica.",
+  },
+  {
+    q: "¿Tengo que cambiar las herramientas que ya uso?",
+    a: "No necesariamente. Trabajamos con los servicios que ya usas o que tu negocio necesita, según lo que acordemos en el diagnóstico.",
+  },
+  {
+    q: "¿Puedo comenzar con una sola cosa?",
+    a: "Sí. Empieza por el módulo que más necesitas y añade otros solo si te conviene.",
+  },
+  {
+    q: "¿Cuánto cuesta?",
+    a: "Depende del alcance y las necesidades de tu negocio. La propuesta se conversa y se cotiza después del diagnóstico.",
+  },
 ];
 
 function Index() {
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative mx-auto max-w-6xl px-6 pt-20 pb-24 md:pt-28 md:pb-32">
-        {/* Diagonal decorative shapes inspired by the isotype */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-10 -right-10 h-64 w-64 opacity-30 blur-2xl"
-          style={{
-            background: "var(--gradient-brand)",
-            clipPath: "polygon(0 0, 100% 0, 100% 100%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute bottom-0 -left-16 h-56 w-56 opacity-20 blur-2xl"
-          style={{
-            background: "var(--gradient-brand)",
-            clipPath: "polygon(0 0, 100% 100%, 0 100%)",
-          }}
-        />
-
-        <div className="relative mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-            Aplicaciones <span className="text-gradient">inteligentes</span> para negocios inteligentes.
+    <div className="vx-home">
+      <section className="vx-hero vx-shell" aria-labelledby="hero-title">
+        <div className="vx-hero-copy">
+          <span className="vx-eyebrow vx-hero-eyebrow">
+            <span className="vx-dot" /> Implementación · Gestión · Inteligencia artificial
+          </span>
+          <h1 id="hero-title">
+            Tu negocio, atendido y ordenado <em>sin que tengas que estar en todo.</em>
           </h1>
-          <p className="mt-6 text-lg text-white/80 md:text-xl">
-            Creamos aplicaciones, automatizaciones y soluciones con inteligencia artificial adaptadas
-            a las necesidades reales de cada negocio.
+          <p className="vx-hero-description">
+            Vrixora implementa y gestiona agentes que atienden clientes, dan seguimiento a las
+            ventas, ordenan la operación y entregan reportes claros. Tú decides; el trabajo
+            repetitivo deja de depender de ti.
           </p>
-          <p className="mt-4 text-sm text-white/70 md:text-base">
-            Conoce TukTuk Control, la solución de Vrixora Solutions para gestionar ingresos, gastos,
-            batería, kilometraje y mantenimiento de triciclos eléctricos.
+          <div className="vx-hero-actions">
+            <ContactButton>Pide tu diagnóstico</ContactButton>
+            <a href="#servicios" className="vx-text-link">
+              Conoce los servicios <ArrowRight size={18} />
+            </a>
+          </div>
+          <p className="vx-caption">
+            <Check size={16} /> Primer contacto sin compromiso.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/soporte"
-              className="diagonal-cut rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
-            >
-              Cuéntanos tu idea →
-            </Link>
-            <Link
-              to="/soluciones"
-              className="diagonal-cut-tl rounded-md border border-primary/60 px-6 py-3 text-sm font-medium text-primary hover:bg-primary/10"
-            >
-              Conoce nuestras soluciones
-            </Link>
+        </div>
+        <div
+          className="vx-hero-visual"
+          aria-label="Los cinco módulos conectados con Vrixora"
+          role="img"
+        >
+          <div className="vx-orbit vx-orbit-a" />
+          <div className="vx-orbit vx-orbit-b" />
+          <div className="vx-orbit vx-orbit-c" />
+          <div className="vx-visual-center">
+            <img src="/vrixora-symbol.png" alt="" width="231" height="184" />
+            <span>Vrixora</span>
+            <small>Tu negocio bajo control</small>
+          </div>
+          <div className="vx-node vx-node-a">
+            <Headphones size={20} />
+            <span>Atención</span>
+          </div>
+          <div className="vx-node vx-node-b">
+            <MessagesSquare size={20} />
+            <span>Ventas</span>
+          </div>
+          <div className="vx-node vx-node-c">
+            <BarChart3 size={20} />
+            <span>Reportes</span>
+          </div>
+          <div className="vx-node vx-node-d">
+            <PackageCheck size={20} />
+            <span>Operación</span>
+          </div>
+          <div className="vx-node vx-node-e">
+            <PanelsTopLeft size={20} />
+            <span>Contenido</span>
+          </div>
+          <div className="vx-visual-footer">
+            <span className="vx-dot" /> Gestión a medida <span>Control humano</span>
           </div>
         </div>
       </section>
-
-      {/* TukTuk Control — sección destacada */}
-      <section className="mx-auto max-w-6xl px-6 pb-24" id="tuktuk-control">
-        <div className="glass diagonal-cut relative overflow-hidden rounded-xl p-8 shadow-[var(--shadow-card)] md:p-12">
-          <div
-            aria-hidden
-            className="absolute top-0 left-0 h-1 w-24"
-            style={{ background: "var(--gradient-brand)" }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 opacity-20 blur-2xl"
-            style={{
-              background: "var(--gradient-brand)",
-              clipPath: "polygon(0 0, 100% 0, 100% 100%)",
-            }}
-          />
-          <div className="relative max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
-              <span className="h-px w-8 bg-primary" />
-              Nuestro producto
+      <section id="que-hacemos" className="vx-section vx-intro">
+        <div className="vx-shell vx-two-column">
+          <div>
+            <span className="vx-eyebrow">Qué hacemos</span>
+            <h2>
+              Tu tiempo, <em>mejor invertido.</em>
+            </h2>
+          </div>
+          <div>
+            <p className="vx-lead">
+              No entregamos un programa suelto. Nos sentamos contigo, entendemos tu negocio y
+              dejamos funcionando una ayuda permanente sobre los servicios que ya usas o necesitas.
+            </p>
+            <p>
+              Responder lo mismo, dar seguimiento a las ventas, cuadrar caja, reponer productos o
+              preparar contenido. Nos encargamos del trabajo repetitivo para que puedas concentrarte
+              en tu negocio.
+            </p>
+            <p className="vx-inline-check">
+              <Check size={18} /> No necesitas ser una persona tecnológica.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="servicios" className="vx-section vx-shell">
+        <div className="vx-section-heading">
+          <div>
+            <span className="vx-eyebrow">Servicios por módulos</span>
+            <h2>
+              Elige solo los módulos <em>que necesitas.</em>
+            </h2>
+          </div>
+          <p>Empezamos por lo que más duele y crecemos solo si conviene.</p>
+        </div>
+        <ModuleGrid />
+        <div className="vx-section-cta">
+          <ContactButton>Pide tu diagnóstico</ContactButton>
+        </div>
+      </section>
+      <section id="como-trabajamos" className="vx-section vx-process">
+        <div className="vx-shell">
+          <div className="vx-section-heading">
+            <div>
+              <span className="vx-eyebrow">Cómo trabajamos</span>
+              <h2>
+                De la conversación <em>a la práctica.</em>
+              </h2>
+            </div>
+            <p>Cuatro pasos, una solución que responde a tu negocio.</p>
+          </div>
+          <ol className="vx-steps">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <span className="vx-step-number">0{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.detail}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="vx-control">
+            <span>
+              <Check size={20} />
             </span>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">TukTuk Control</h2>
-            <p className="mt-2 text-lg font-medium text-white/90 md:text-xl">
-              La aplicación para gestionar triciclos eléctricos de forma inteligente.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-white/85 md:text-lg">
-              TukTuk Control es una aplicación desarrollada por Vrixora Solutions para ayudar a
-              propietarios y conductores de triciclos eléctricos a gestionar sus ingresos, gastos,
-              kilometraje, voltaje de batería, mantenimientos, licencias y estadísticas desde un
-              solo lugar.
-            </p>
-
-            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {tuktukFeatures.map((f) => {
-                const Icon = f.icon;
-                return (
-                  <li
-                    key={f.label}
-                    className="flex items-center gap-3 rounded-lg border border-border/60 bg-background/40 px-3 py-2.5"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                      <Icon size={18} />
-                    </span>
-                    <span className="text-sm font-medium text-white/90">{f.label}</span>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="mt-8">
-              <Link
-                to="/tuktuk"
-                className="diagonal-cut inline-flex items-center rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
-              >
-                Conocer TukTuk Control →
-              </Link>
+            <div>
+              <strong>Lo básico avanza solo. Lo delicado se consulta.</strong>
+              <p>Tú mantienes el control de las decisiones importantes.</p>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Sobre VRIXORA */}
-      <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="mb-10 flex items-end justify-between gap-4">
+      <section id="casos" className="vx-section vx-shell">
+        <div className="vx-section-heading">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
-              <span className="h-px w-8 bg-primary" />
-              Sobre VRIXORA
-            </span>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Quiénes somos</h2>
+            <span className="vx-eyebrow">Casos que ya funcionan</span>
+            <h2>
+              Probado en <em>la operación real.</em>
+            </h2>
+          </div>
+          <p>Aplicamos el mismo enfoque tanto a nuestro propio producto como a otros negocios.</p>
+        </div>
+        <CasesGrid />
+      </section>
+      <section id="propuesta" className="vx-section vx-proposal">
+        <div className="vx-shell vx-two-column">
+          <div>
+            <span className="vx-eyebrow">Propuesta a medida</span>
+            <h2>
+              Lo que tu negocio necesita. <em>Nada más.</em>
+            </h2>
+          </div>
+          <div>
+            <p className="vx-lead">
+              El alcance se ajusta a cada cliente. Conversamos y cotizamos una propuesta después del
+              diagnóstico.
+            </p>
+            <p>Sin paquetes cerrados. Sin compromiso en el primer contacto.</p>
+            <ContactButton>Pide tu diagnóstico</ContactButton>
           </div>
         </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {aboutCards.map((c) => (
-            <article
-              key={c.t}
-              className="glass diagonal-cut relative rounded-lg p-6 shadow-[var(--shadow-card)]"
-            >
-              <div
-                aria-hidden
-                className="absolute top-0 left-0 h-1 w-16"
-                style={{ background: "var(--gradient-brand)" }}
-              />
-              <h3 className="text-sm font-bold uppercase tracking-widest text-primary">
-                {c.t}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/85">{c.d}</p>
-            </article>
+      </section>
+      <section id="contacto" className="vx-section vx-shell">
+        <div className="vx-contact-panel">
+          <div>
+            <span className="vx-eyebrow">Contacto</span>
+            <h2>
+              Hablemos de <em>tu negocio.</em>
+            </h2>
+            <p>{NO_COMMITMENT}</p>
+            <ContactButton>Habla con Vrixora</ContactButton>
+            <a className="vx-email" href={VRIXORA_EMAIL_URL}>
+              <Mail size={17} />
+              {VRIXORA_EMAIL}
+            </a>
+          </div>
+          <div className="vx-contact-notes">
+            <h3>Cuéntanos con tus palabras</h3>
+            <ul>
+              <li>
+                <Check size={17} /> Qué tipo de negocio tienes.
+              </li>
+              <li>
+                <Check size={17} /> Qué tarea te quita más tiempo hoy.
+              </li>
+              <li>
+                <Check size={17} /> Qué te gustaría que funcionara solo.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="preguntas" className="vx-section vx-shell vx-faq">
+        <div>
+          <span className="vx-eyebrow">Preguntas frecuentes</span>
+          <h2>
+            Antes de <em>empezar.</em>
+          </h2>
+          <ContactButton>Pide tu diagnóstico</ContactButton>
+        </div>
+        <div>
+          {questions.map(({ q, a }) => (
+            <details key={q}>
+              <summary>
+                {q}
+                <ChevronDown size={19} />
+              </summary>
+              <p>{a}</p>
+            </details>
           ))}
         </div>
       </section>
