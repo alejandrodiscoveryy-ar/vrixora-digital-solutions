@@ -18,7 +18,7 @@ export const Route = createFileRoute("/blog")({
       { property: "og:url", content: "https://www.vrixora.com/blog" },
       {
         property: "og:image",
-        content: "https://www.vrixora.com/vrixora-social-card-v3.jpg",
+        content: "https://www.vrixora.com/vrixora-social-card-v4.jpg",
       },
     ],
   }),
