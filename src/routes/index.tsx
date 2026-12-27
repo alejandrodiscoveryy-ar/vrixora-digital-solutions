@@ -92,8 +92,7 @@ export function Index() {
           </p>
           <p className="vx-hero-description">
             Vrixora implementa y gestiona agentes que atienden clientes, dan seguimiento a las
-            ventas, organizan la operación y generan reportes. Tú decides, el trabajo repetitivo
-            deja de depender de ti.
+            ventas, organizan la operación y generan reportes. {VRIXORA_SHARE_DESCRIPTION}
           </p>
           <div className="vx-hero-actions">
             <div className="vx-hero-primary">
