@@ -8,4 +8,4 @@ export const VRIXORA_EMAIL_URL = `mailto:${VRIXORA_EMAIL}`;
 export const TUKTUK_CLIENT_URL = "https://www.vrixora.com/cliente/tuk";
 export const TUKTUK_DRIVER_URL = "https://www.vrixora.com/tuk";
 export const NO_COMMITMENT =
-  "El primer contacto no te obliga a contratar. Es una reunión para conocernos, saber qué necesita tu negocio y hasta dónde podemos llegar. De ahí sale una propuesta a tu medida.";
+  "El primer contacto no te obliga a contratar. Nos reunimos para conocer las necesidades de tu negocio y definir qué servicios podemos ofrecerte.";

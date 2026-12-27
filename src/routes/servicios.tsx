@@ -10,7 +10,7 @@ export const Route = createFileRoute("/servicios")({
       {
         name: "description",
         content:
-          "Atención al cliente, ventas, contenido, operación y reportes. Elige solo los módulos de gestión que necesitas.",
+          "Módulos de atención al cliente, ventas, contenido, operación y reportes para la gestión de tu negocio.",
       },
     ],
     links: [{ rel: "canonical", href: "https://www.vrixora.com/servicios" }],
@@ -25,10 +25,10 @@ function ServiciosPage() {
           <div>
             <span className="vx-eyebrow">Servicios por módulos</span>
             <h1>
-              Elige solo los módulos <em>que necesitas.</em>
+              Elige los módulos <em>que necesitas</em>
             </h1>
           </div>
-          <p>Empezamos por lo que más duele y crecemos solo si conviene.</p>
+          <p>Puedes contratar uno o varios módulos según tus prioridades.</p>
         </div>
         <ModuleGrid />
         <div className="vx-section-cta">

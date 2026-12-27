@@ -15,31 +15,31 @@ const modules = [
     icon: Headphones,
     name: "Atención al cliente",
     description:
-      "Respuestas claras y rápidas a las preguntas de siempre. Lo básico se resuelve solo; lo delicado se consulta antes de responder. Ningún cliente olvidado.",
+      "Atendemos las consultas frecuentes de tus clientes y derivamos a tu equipo las situaciones que requieren su intervención.",
   },
   {
     icon: MessagesSquare,
     name: "Ventas y seguimiento",
     description:
-      "Cada interesado registrado con su pedido y su estado. Seguimiento para que ninguna venta se enfríe. Qué se pidió, qué se entregó y qué falta por cobrar.",
+      "Registramos los pedidos y damos seguimiento a cada venta para saber qué se solicitó, qué se entregó y qué falta por cobrar.",
   },
   {
     icon: PanelsTopLeft,
     name: "Contenido",
     description:
-      "Piezas y textos para redes, preparados con anticipación y con calendario sencillo. Nada se publica sin el visto bueno del cliente.",
+      "Preparamos materiales y textos para redes sociales con un calendario de publicaciones que requiere tu aprobación.",
   },
   {
     icon: PackageCheck,
     name: "Operación",
     description:
-      "Inventario y almacenes con traslados registrados; productos estrella identificados; aviso a tiempo para reponer; facturación y punto de venta conectados; cierre de caja y cuadres de ventas y precios; precios actualizados y ventas cuadradas.",
+      "Registramos los movimientos de inventario entre almacenes, identificamos los productos más vendidos y avisamos cuándo es necesario reponerlos. Integramos la facturación con el punto de venta y facilitamos la actualización de precios, los cierres de caja y el cuadre de ventas.",
   },
   {
     icon: BarChart3,
     name: "Reportes",
     description:
-      "Resumen claro de ventas, caja e inventario en pocas líneas. Avisos cuando algo necesita atención. Decisiones con datos, no de memoria.",
+      "Generamos reportes de ventas, caja e inventario y avisamos cuando algún indicador requiere atención.",
   },
 ];
 export function ModuleGrid() {
