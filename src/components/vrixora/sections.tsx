@@ -1,6 +1,11 @@
 import {
   ArrowUpRight,
   BarChart3,
+  Calculator,
+  ChartNoAxesCombined,
+  Megaphone,
+  ReceiptText,
+  Share2,
   Check,
   CarFront,
   ClipboardList,
@@ -55,6 +60,40 @@ export function ModuleGrid() {
           <p>{description}</p>
         </article>
       ))}
+    </div>
+  );
+}
+
+const functions = [
+  { label: "Contabilidad", icon: Calculator },
+  { label: "Gestión económica", icon: ChartNoAxesCombined },
+  { label: "Facturación", icon: ReceiptText },
+  { label: "Ventas", icon: MessagesSquare },
+  { label: "Marketing", icon: Megaphone },
+  { label: "Redes sociales", icon: Share2 },
+  { label: "Operaciones", icon: PackageCheck },
+  { label: "Atención al cliente", icon: Headphones },
+];
+
+export function FunctionsDiagram() {
+  return (
+    <div className="vx-functions" aria-labelledby="vx-functions-title">
+      <div className="vx-functions-hub">
+        <img src="/vrixora-v.svg" alt="" width="3636" height="2932" />
+        <div>
+          <h3 id="vx-functions-title">Un agente para tu negocio</h3>
+          <p>Configura el servicio con las funciones que necesitas.</p>
+        </div>
+      </div>
+      <div className="vx-functions-rail" aria-hidden="true" />
+      <ul className="vx-functions-grid">
+        {functions.map(({ label, icon: Icon }) => (
+          <li key={label}>
+            <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
