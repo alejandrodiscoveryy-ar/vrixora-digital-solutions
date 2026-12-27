@@ -123,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "stylesheet",
-        href: `${appCss}${appCss.includes("?") ? "&" : "?"}v=20261227-brand-slogan`,
+        href: `${appCss}${appCss.includes("?") ? "&" : "?"}v=20261227-brand-slogan-ready`,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -141,10 +141,53 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// A deployment can briefly expose an asset before all CDN edges have it.
+// Recover only the app stylesheet and only on an actual load failure.
+// The retry URL bypasses a cached negative response; healthy loads add no requests.
+const recoverAppStyles = String.raw`(() => {
+  const started = new Set();
+  const processed = new WeakSet();
+  function recover(link) {
+    if (!(link instanceof HTMLLinkElement) || link.rel !== "stylesheet") return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin ||
+        !(/^\/assets\/styles-[a-zA-Z0-9_-]+\.css$/.test(url.pathname) ||
+          url.pathname === "/src/styles.css")) return;
+    const attempt = Number(link.dataset.vxStyleRetry || 0);
+    if (attempt >= 2 || processed.has(link) || (!attempt && started.has(url.pathname))) return;
+    processed.add(link);
+    started.add(url.pathname);
+    const retry = () => {
+      url.searchParams.set("vx-retry", String(Date.now()));
+      const next = document.createElement("link");
+      next.rel = "stylesheet";
+      next.href = url.href;
+      next.dataset.vxStyleRetry = String(attempt + 1);
+      next.addEventListener("load", () => {
+        if (!hasAppStyles()) recover(next);
+      }, { once: true });
+      document.head.appendChild(next);
+    };
+    if (attempt) window.setTimeout(retry, 1200);
+    else retry();
+  }
+  function hasAppStyles() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--vx-cyan").trim() !== "";
+  }
+  function verifyStyles() {
+    if (hasAppStyles()) return;
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(recover);
+  }
+  window.addEventListener("error", (event) => recover(event.target), true);
+  document.addEventListener("DOMContentLoaded", verifyStyles, { once: true });
+  window.addEventListener("load", verifyStyles, { once: true });
+})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: recoverAppStyles }} />
         <HeadContent />
       </head>
       <body>
@@ -166,7 +209,7 @@ const corporateLinks = [
 function CorporateBrand() {
   return (
     <Link to="/" className="vx-brand" aria-label="Vrixora Solutions, inicio">
-      <img src="/vrixora-logo-completo.svg" alt="Vrixora Solutions" width={4620} height={1340} />
+      <img src="/vrixora-logo-completo.svg" alt="Vrixora Solutions" width={172} height={50} />
     </Link>
   );
 }
