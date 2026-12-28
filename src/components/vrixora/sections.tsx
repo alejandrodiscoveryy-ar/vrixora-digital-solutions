@@ -7,7 +7,6 @@ import {
   ReceiptText,
   Share2,
   Check,
-  CarFront,
   ClipboardList,
   Headphones,
   MessagesSquare,
@@ -103,7 +102,13 @@ export function CasesGrid() {
     <div className="vx-cases">
       <article id="tuktuk-control" className="vx-case vx-case-featured relative">
         <div className="vx-case-art" aria-hidden="true">
-          <CarFront className="vx-case-mobility" size={72} strokeWidth={1.25} />
+          <img
+            src="/tuktuk-brand-mark.svg"
+            alt=""
+            width={1620}
+            height={1620}
+            style={{ width: 144, height: 144, maxWidth: "100%", objectFit: "contain", opacity: 1 }}
+          />
           <div className="vx-case-route" />
           <span className="vx-case-point vx-case-point-a" />
           <span className="vx-case-point vx-case-point-b" />
