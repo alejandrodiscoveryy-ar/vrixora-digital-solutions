@@ -20,7 +20,7 @@ test("commercial contact uses the confirmed WhatsApp and exact message", () => {
   assert.equal(wa.pathname, "/5352965055");
   assert.equal(
     wa.searchParams.get("text"),
-    "Hola, estoy interesado en los servicios que brinda Vrixora.",
+    "Hola, estoy interesado en los servicios que brinda Vrixora",
   );
   assert.equal(wa.searchParams.get("text"), VRIXORA_WHATSAPP_MESSAGE);
   assert.ok(NO_COMMITMENT.startsWith("El primer contacto no te obliga a contratar."));
