@@ -116,8 +116,8 @@ export function CasesGrid() {
         <div className="vx-case-content">
           <span className="vx-eyebrow">Proyecto propio</span>
           <h3>
-            <a href="/tuktuk" className="after:absolute after:inset-0 after:z-10">
-              TukTuk
+            <a href="/tuktuk" className="after:absolute after:inset-0 after:z-10" style={{ fontWeight: 900, letterSpacing: "-0.045em" }}>
+              <span style={{ color: "#FFFFFF" }}>TUK</span><span style={{ color: "#E5A84E" }}>TUK</span>
             </a>
           </h3>
           <p>
